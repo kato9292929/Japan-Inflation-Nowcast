@@ -4,7 +4,7 @@
   "source_url": "https://www.stat.go.jp/data/cpi/",
   "as_of": "2026-10",
   "released_at": "2026-11-20T00:00:00+09:00",
-  "fetched_at": "2026-11-20T17:36:58.184817+00:00",
+  "fetched_at": "2026-11-29T07:58:24.451232+00:00",
   "frequency": "monthly",
   "cpi_yoy": 2.3,
   "cpi_index": {
@@ -27,6 +27,6 @@
   "status": "ok",
   "stale": false,
   "stale_reasons": [],
-  "last_attempt_at": "2026-11-20T17:36:52.610139+00:00",
+  "last_attempt_at": "2026-11-29T07:58:17.051004+00:00",
   "last_error": null
 }
