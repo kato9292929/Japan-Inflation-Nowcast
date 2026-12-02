@@ -3,7 +3,7 @@
 前提スキーマ（手動観測 CSV）:
     obs_date,section,product,unit,honbody_yen,taxincl_yen,per100g_yen,label,stock
 
-life_basket 形式（商品ID,分類,品名,...）とは別系統。店頭で撮った1日分の観測を
+basket 形式（商品ID,分類,品名,...）とは別系統。店頭で撮った1日分の観測を
 FoodRaw 互換レコードへ変換する。HTTP・robots は使わない（ローカル CSV）。
 利用規約・著作権・関連法の遵守は運用者責任（§8）。生データは再配布しない。
 

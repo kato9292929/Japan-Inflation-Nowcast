@@ -32,6 +32,7 @@ from typing import Any
 import pandas as pd
 from sqlmodel import select
 
+from lib.store_privacy import public_item_name
 from storage.db import get_session, get_settings
 from storage.models import FoodClean, IndexValue
 
@@ -49,7 +50,7 @@ METHODOLOGY = (
     "reweighted). imputed_weight_share reports the basket weight not observed that day."
 )
 COVERAGE_NOTE = (
-    "single store, Tokyo metro delivery area, mid-tier supermarket (Life). "
+    "single store, a mid-tier supermarket in Tokyo. "
     "Not nationally representative."
 )
 _MOVER_EPS = 0.05  # |pct| この値未満は据え置き扱いで mover に含めない
@@ -215,7 +216,7 @@ def _movers_by_date(panel: pd.DataFrame, base_date: date) -> dict[str, list[dict
             movers.append(
                 {
                     "category": cats.get(sku),
-                    "item": names.get(sku),
+                    "item": public_item_name(names.get(sku)),
                     "pct": round(float(pct), 1),
                     "promo_tag": bool(promo.at[sku, d]) if not pd.isna(promo.at[sku, d]) else False,
                     "note": _days_at_level(piv.loc[sku], d),

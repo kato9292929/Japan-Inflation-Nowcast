@@ -32,8 +32,8 @@ def seeded_db(tmp_path, monkeypatch):
     from jobs import daily
     from jobs.import_csv import import_csv
 
-    import_csv(str(FIX / "life_basket_20260604.csv"), scrape_date=D04, kind="food")
-    import_csv(str(FIX / "life_basket_20260605.csv"), scrape_date=D05, kind="food")
+    import_csv(str(FIX / "basket_20260604.csv"), scrape_date=D04, kind="food")
+    import_csv(str(FIX / "basket_20260605.csv"), scrape_date=D05, kind="food")
     monkeypatch.setattr(daily, "load_sources", lambda kind: [])
     # 各日 index を計算（base 固定 06-04）。
     daily.run(as_of=D04, methodology_path=tmp_path / "m.md")
