@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import Wire from "./Wire";
 import ItemTrails from "./ItemTrails";
+import PublicCompare from "./PublicCompare";
 import { getJinLatest } from "@/lib/jin-data";
 import jin from "@/data/jin_public.json";
 import upstream from "@/data/upstream.json";
@@ -97,6 +98,8 @@ export default function Home() {
       </section>
 
       <ItemTrails />
+
+      <PublicCompare />
 
       <footer className={styles.footer}>
         <span>x402 Inc. — Tokyo</span>

@@ -1,8 +1,8 @@
 name: refresh-official-cpi
 
-# 公的CPI（日本・シンガポール。韓国はキーがあるとき）を毎日取り直し、
-# data/inflation/*.json に差分があれば main に直接コミットする（運用者の判断で PR を経由しない）。
-# 触るのは data/inflation/*.json だけ。push で Vercel が本番に反映する。
+# 公的CPI（日本・シンガポール。韓国はキーがあるとき）と、公的な小売価格（総務省 東京都区部・
+# ALIC 東京23区）を毎日取り直し、差分があれば main に直接コミットする（運用者の判断で PR を経由しない）。
+# 触るのは data/inflation/*.json と src/data/public_prices.json だけ。push で Vercel が本番に反映する。
 # 取得から 7 日たつと API が stale を付ける設計なので、値が同じ日も取得日時を更新してコミットする。
 # cron: 毎日 00:47 UTC = 09:47 JST（日本の公表 8:30 JST の当日に拾う）。手動実行も可。
 
@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install deps
-        run: pip install "httpx>=0.27,<1" "openpyxl>=3.1,<4"
+        run: pip install "httpx>=0.27,<1" "openpyxl>=3.1,<4" "pyyaml>=6,<7"
 
       # 日本: ESTAT_APP_ID があれば e-Stat API、無ければ公表ファイル（第1-1表）から取る。
       # 韓国: KOSIS のキーと全国コードがそろったときだけ取る（無いまま走らせると取得失敗で上書きされる）。
@@ -49,11 +49,13 @@ jobs:
           for c in $countries; do
             python -m jobs.refresh_inflation --country "$c" || status=1
           done
+          # 公的な小売価格（総務省 東京都区部・ALIC 東京23区）。フロントの併載用で、JIN の指数には混ぜない。
+          python -m jobs.refresh_public_prices || status=1
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
       - name: Commit to main on diff
         run: |
-          git add data/inflation/*.json
+          git add data/inflation/*.json src/data/public_prices.json
           if git diff --cached --quiet; then
             echo "差分なし"
             exit 0
@@ -69,7 +71,7 @@ jobs:
           print(" / ".join(parts))
           EOF
           )
-          git commit -m "chore(cpi): 公的CPIを更新（自動）" -m "$summary"
+          git commit -m "chore(cpi): 公的CPI・公的な小売価格を更新（自動）" -m "$summary"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep $((i * 10))
