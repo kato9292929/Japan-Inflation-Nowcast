@@ -1,0 +1,165 @@
+# JIN の品目と公的な小売価格の対応表（フロントの併載用。JIN の指数には混ぜない）。
+# jin_items は jin_public.json の movers の item（基準バスケットの品名）と同じ文字列。
+# kouri: 総務省 小売物価統計調査（動向編）第2表 東京都区部の銘柄符号。
+# alic: ALIC 野菜の小売価格調査の品目名（東京23区）。
+# 銘柄の規格（内容量・産地・ブランド）は JIN の商品と同じではない。比べるのは値の動き。
+# 説明は docs/public_price_map.md。
+
+items:
+  - key: cabbage
+    label_ja: キャベツ
+    label_en: Cabbage
+    jin_items: [国内産 キャベツ 1玉]
+    kouri: 1401
+    alic: キャベツ
+  - key: lettuce
+    label_ja: レタス
+    label_en: Lettuce
+    jin_items: [国内産 レタス 1玉]
+    kouri: 1406
+    alic: レタス
+  - key: chinese_cabbage
+    label_ja: はくさい
+    label_en: Chinese cabbage
+    jin_items: [国内産 白菜 1/4切 1パック]
+    kouri: 1403
+    alic: はくさい
+  - key: tomato
+    label_ja: トマト
+    label_en: Tomato
+    jin_items: [国内産 トマト 袋 3〜5玉, 愛知産 フルーツ感トマト 中玉 1袋]
+    kouri: 1436
+    alic: トマト
+  - key: cucumber
+    label_ja: きゅうり
+    label_en: Cucumber
+    jin_items: [国内産 きゅうり バラ 1本, 国内産 きゅうり 袋 4本]
+    kouri: 1434
+    alic: きゅうり
+  - key: banana
+    label_ja: バナナ
+    label_en: Banana
+    jin_items: [スターセレクトバナナ 1袋, やさしさあじわいバナナ 1袋, プラチナスウィーツバナナ 1袋]
+    kouri: 1581
+  - key: kiwi
+    label_ja: キウイフルーツ
+    label_en: Kiwifruit
+    jin_items: [サンゴールドキウイ 1個, サンゴールドキウイフルーツ 4玉入]
+    kouri: 1582
+  - key: avocado
+    label_ja: アボカド
+    label_en: Avocado
+    jin_items: [アボカド 1個]
+    kouri: 1583
+  - key: pineapple
+    label_ja: パイナップル
+    label_en: Pineapple
+    jin_items: [フィリピン産 パイナップル 1個]
+    kouri: 1584
+  - key: rice_koshihikari
+    label_ja: 米（コシヒカリ）
+    label_en: Rice (Koshihikari)
+    jin_items: [石川県産 無洗米こしひかり 5kg]
+    kouri: 1001
+  - key: rice_other
+    label_ja: 米（コシヒカリ以外）
+    label_en: Rice (other than Koshihikari)
+    jin_items:
+      - 秋田県産 あきたこまち 5kg
+      - 新潟県産 こしいぶき 5kg
+      - 山形県産 つや姫 5kg
+      - 宮城県産 無洗米ひとめぼれ 5kg
+      - 北海道産 無洗米ななつぼし 5kg
+    kouri: 1002
+  - key: bread
+    label_ja: 食パン
+    label_en: Sliced bread
+    jin_items: [ヤマザキ ロイヤルブレッド 6枚, ヤマザキ ロイヤルブレッド 5枚, パスコ 超熟 6枚]
+    kouri: 1021
+  - key: packed_rice
+    label_ja: 無菌包装米飯
+    label_en: Microwave rice
+    jin_items: [マルちゃん あったかごはん 200g×5, サトウ食品 新潟県産コシヒカリ 200g×3]
+    kouri: 1790
+  - key: milk
+    label_ja: 牛乳
+    label_en: Milk
+    jin_items:
+      - 森永 おいしい牛乳 900ml
+      - 明治 おいしい牛乳 900ml
+      - PB あじわい牛乳 1000ml
+      - PB 北海道牛乳 1000ml
+    kouri: 1303
+  - key: eggs
+    label_ja: 鶏卵
+    label_en: Eggs
+    jin_items:
+      - PB 毎日の食卓 白たまご 10個入
+      - 全農 白たまご 10個入
+      - たまご&カンパニー 森のたまご 10個入
+    kouri: 1341
+  - key: tofu
+    label_ja: 豆腐
+    label_en: Tofu
+    jin_items:
+      - おかめ豆腐 絹美人 150g×3
+      - PB 木綿とうふ 130g×3
+      - PB 絹とうふ 150g×3
+      - PB もめん豆腐 320g
+    kouri: 1471
+  - key: natto
+    label_ja: 納豆
+    label_en: Natto
+    jin_items:
+      - ミツカン 金のつぶ たまご醤油たれ 40g×3
+      - PB 極小粒納豆 45g×3
+      - おかめ納豆 極小粒ミニ3 50g×3
+      - PB 北海道産大豆小粒納豆 40g×3
+    kouri: 1473
+  - key: pork_belly
+    label_ja: 豚肉（国産品、バラ）
+    label_en: Pork belly (domestic)
+    jin_items: [国内産 豚バラ切りおとし 190g目安]
+    kouri: 1211
+  - key: pork_loin_import
+    label_ja: 豚肉（輸入品、ロース）
+    label_en: Pork loin (imported)
+    jin_items: [米国産 豚肉ロース極うす切り 220g, 米国産 豚肉ロース生姜焼用 170g]
+    kouri: 1214
+  - key: salmon
+    label_ja: さけ
+    label_en: Salmon
+    jin_items:
+      - MEL認証 生銀さけ 養殖 2切 130g目安
+      - 骨取り銀さけ チリ産 2切 130g目安
+      - 骨取り銀さけ チリ産 3切 195g目安
+      - 北極圏生サーモン切身 2切 150g
+    kouri: 1106
+  - key: yellowtail
+    label_ja: ぶり
+    label_en: Yellowtail
+    jin_items: [MEL認証 ぶり刺身 養殖 6切]
+    kouri: 1111
+  - key: onigiri
+    label_ja: おにぎり
+    label_en: Rice ball
+    jin_items:
+      - 三角おにぎり ツナマヨ 1パック
+      - 三角おにぎり 紅鮭 1パック
+      - 三角おにぎり 紀州南高梅 1パック
+      - 三角おにぎり 日高昆布 1パック
+    kouri: 1793
+  - key: beer
+    label_ja: ビール
+    label_en: Beer
+    jin_items:
+      - アサヒ スーパードライ 350ml×6缶
+      - キリン 一番搾り 350ml×6缶
+      - サッポロ ラガービール 350ml×6缶
+      - キリン 晴れ風 350ml×6缶
+    kouri: 2021
+  - key: beer_like
+    label_ja: ビール風アルコール飲料
+    label_en: Beer-like beverage
+    jin_items: [サントリー 金麦 350ml×6缶, キリン 本麒麟 350ml×6缶, キリン のどごし生 350ml×6缶]
+    kouri: 2027
