@@ -5,6 +5,7 @@ import { corsHeaders } from "@/lib/x402-route";
 import { PAY_TO, PUBLIC_BASE_URL, SOLANA_NETWORK, USDC_ASSET } from "@/lib/x402-config";
 import { COUNTRIES } from "@/lib/inflation-data";
 import { inflationPaymentsEnabled, INFLATION_PRICE } from "@/lib/inflation-payment";
+import { JIN_MOVERS_PRICE, JIN_SERIES_PRICE } from "@/lib/jin-prices";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -21,8 +22,8 @@ export const GET = async (req: Request) => {
       asset: USDC_ASSET,
       payTo: PAY_TO,
       endpoints: [
-        { resource: `${origin}/api/jin/series`, price: "$0.01", free: false },
-        { resource: `${origin}/api/jin/movers`, price: "$0.02", free: false },
+        { resource: `${origin}/api/jin/series`, price: JIN_SERIES_PRICE, free: false },
+        { resource: `${origin}/api/jin/movers`, price: JIN_MOVERS_PRICE, free: false },
         { resource: `${origin}/api/jin/latest`, price: null, free: true },
         { resource: `${PUBLIC_BASE_URL}/api/inflation/latest`, price: null, free: true },
         ...COUNTRIES.map((country) => ({
