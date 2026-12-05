@@ -1,11 +1,11 @@
 """ローカル CSV を指定日付で取り込む CLI（jin-import-csv, §8）。
 
-開発・バックフィル用。ライフバスケット形式の CSV を任意の scrape_date で food_raw/
+開発・バックフィル用。観測バスケット形式の CSV を任意の scrape_date で food_raw/
 food_clean（日次パネル）に取り込む。実通信なし（ローカルファイル）。
 
 使い方:
-    jin-import-csv data/life_basket_20260604.csv --date 2026-06-04
-    jin-import-csv data/life_basket_20260605.csv --date 2026-06-05 --kind food
+    jin-import-csv data/basket_20260604.csv --date 2026-06-04
+    jin-import-csv data/basket_20260605.csv --date 2026-06-05 --kind food
 
 法務（§8）: CSV の利用規約・著作権・関連法の遵守は運用者責任。生データは非再配布。
 """
@@ -29,7 +29,7 @@ from storage.db import init_db
 
 logger = logging.getLogger("jobs.import_csv")
 
-# ライフバスケット CSV の標準列マッピング（CSV 列名 -> raw フィールド名）。
+# 観測バスケット CSV の標準列マッピング（CSV 列名 -> raw フィールド名）。
 FOOD_COLUMN_MAP = {
     "商品ID": "item_id",
     "分類": "category",
@@ -84,7 +84,7 @@ def import_csv(
             for w in importer.warnings:
                 logger.warning("observation import: %s", w)
         else:
-            # life_basket スキーマ（商品ID,分類,品名,...）
+            # basket スキーマ（商品ID,分類,品名,...）
             cfg = SourceConfig(
                 id=source_id, enabled=True, type="csv", path=path, column_map=FOOD_COLUMN_MAP
             )

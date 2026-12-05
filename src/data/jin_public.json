@@ -3,7 +3,7 @@
   "base_date": "2026-06-04",
   "generated_at": "2026-10-28T15:06:43.528617+00:00",
   "methodology": "Jevons elementary (matched-SKU geometric mean) + 10-category equal-weight upper aggregation; excl_promo removes SKUs flagged promo on base or current day; unit prices canonicalized (¥/100g, ¥/100ml, ¥/unit); base_date fixed. A category with no matched SKU on a given day is carried forward from its most recent observed relative; a category never observed since base_date is mean-imputed (dropped and reweighted). imputed_weight_share reports the basket weight not observed that day.",
-  "coverage_note": "single store, Tokyo metro delivery area, mid-tier supermarket (Life). Not nationally representative.",
+  "coverage_note": "single store, a mid-tier supermarket in Tokyo. Not nationally representative.",
   "license": "observation data; derived aggregates only; see repo",
   "latest": {
     "source": "japan-inflation-nowcast",
@@ -37,7 +37,7 @@
       "cgpi_as_of": "2026-06-01"
     },
     "methodology": "Jevons elementary (matched-SKU geometric mean) + 10-category equal-weight upper aggregation; excl_promo removes SKUs flagged promo on base or current day; unit prices canonicalized (¥/100g, ¥/100ml, ¥/unit); base_date fixed. A category with no matched SKU on a given day is carried forward from its most recent observed relative; a category never observed since base_date is mean-imputed (dropped and reweighted). imputed_weight_share reports the basket weight not observed that day.",
-    "coverage_note": "single store, Tokyo metro delivery area, mid-tier supermarket (Life). Not nationally representative.",
+    "coverage_note": "single store, a mid-tier supermarket in Tokyo. Not nationally representative.",
     "license": "observation data; derived aggregates only; see repo",
     "source_timestamp": "2026-10-28T15:10:57.338267+00:00"
   },
@@ -349,7 +349,7 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 絹とうふ 150g×3",
+        "item": "PB 絹とうふ 150g×3",
         "pct": -24.0,
         "promo_tag": true,
         "note": "1 day(s) at this level"
@@ -744,14 +744,14 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ もめん豆腐 320g",
+        "item": "PB もめん豆腐 320g",
         "pct": 12.9,
         "promo_tag": false,
         "note": "1 day(s) at this level"
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 極小粒納豆 45g×3",
+        "item": "PB 極小粒納豆 45g×3",
         "pct": 10.4,
         "promo_tag": false,
         "note": "1 day(s) at this level"
@@ -851,7 +851,7 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ もめん豆腐 320g",
+        "item": "PB もめん豆腐 320g",
         "pct": 12.9,
         "promo_tag": false,
         "note": "2 day(s) at this level"
@@ -865,7 +865,7 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 極小粒納豆 45g×3",
+        "item": "PB 極小粒納豆 45g×3",
         "pct": 10.4,
         "promo_tag": false,
         "note": "2 day(s) at this level"
@@ -951,7 +951,7 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ もめん豆腐 320g",
+        "item": "PB もめん豆腐 320g",
         "pct": 12.9,
         "promo_tag": false,
         "note": "3 day(s) at this level"
@@ -965,7 +965,7 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 極小粒納豆 45g×3",
+        "item": "PB 極小粒納豆 45g×3",
         "pct": 10.4,
         "promo_tag": false,
         "note": "3 day(s) at this level"
@@ -1160,21 +1160,21 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 木綿とうふ 130g×3",
+        "item": "PB 木綿とうふ 130g×3",
         "pct": 20.8,
         "promo_tag": false,
         "note": "1 day(s) at this level"
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 絹とうふ 150g×3",
+        "item": "PB 絹とうふ 150g×3",
         "pct": 17.7,
         "promo_tag": false,
         "note": "1 day(s) at this level"
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 北海道産大豆小粒納豆 40g×3",
+        "item": "PB 北海道産大豆小粒納豆 40g×3",
         "pct": 15.1,
         "promo_tag": false,
         "note": "1 day(s) at this level"
@@ -1188,7 +1188,7 @@
       },
       {
         "category": "大豆製品",
-        "item": "スマイルライフ 極小粒納豆 45g×3",
+        "item": "PB 極小粒納豆 45g×3",
         "pct": 10.4,
         "promo_tag": false,
         "note": "1 day(s) at this level"

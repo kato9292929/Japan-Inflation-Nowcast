@@ -127,8 +127,8 @@ CSV からの取り込み・バックフィル手順（開発／運用）:
 rm -f data/*.db
 
 # 各日の CSV を scrape_date 付きで取り込む（日次パネルに追記）
-uv run jin-import-csv data/life_basket_20260604.csv --date 2026-06-04
-uv run jin-import-csv data/life_basket_20260605.csv --date 2026-06-05
+uv run jin-import-csv data/basket_20260604.csv --date 2026-06-04
+uv run jin-import-csv data/basket_20260605.csv --date 2026-06-05
 
 # 指数を計算（base_date は .env / 環境変数 BASE_DATE で固定）
 BASE_DATE=2026-06-04 uv run jin-daily --date 2026-06-05

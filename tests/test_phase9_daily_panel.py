@@ -1,6 +1,6 @@
 """Phase 9: 食料 日次パネル化のテスト（固定基準日の複数日 Jevons）。
 
-実通信なし・決定的。一時 SQLite。fixtures はライフバスケット day-1(90)/day-2(197)。
+実通信なし・決定的。一時 SQLite。fixtures は観測バスケット day-1(90)/day-2(197)。
 """
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ from jobs.import_csv import import_csv
 from storage.models import FoodClean, FoodRaw, IndexValue
 
 FIX = Path(__file__).resolve().parent / "fixtures"
-CSV_04 = str(FIX / "life_basket_20260604.csv")
-CSV_05 = str(FIX / "life_basket_20260605.csv")
+CSV_04 = str(FIX / "basket_20260604.csv")
+CSV_05 = str(FIX / "basket_20260605.csv")
 D04 = date(2026, 6, 4)
 D05 = date(2026, 6, 5)
 
