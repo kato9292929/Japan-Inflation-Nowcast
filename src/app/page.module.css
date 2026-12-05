@@ -478,6 +478,23 @@
   left: 8px;
 }
 
+/* 公的統計との併載。表は品目別の推移と同じ見た目を使う。 */
+.pubSub {
+  margin: 28px 0 4px;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+}
+.pubPromo {
+  color: var(--faint);
+  font-size: 10px;
+}
+.pubQuiet {
+  text-align: left !important;
+  color: var(--faint);
+  font-size: 11px;
+}
+
 /* footer */
 .footer {
   margin: 52px 0 0;
@@ -537,6 +554,9 @@
   .trailsTable th,
   .trailsTable td {
     padding: 5px 5px;
+  }
+  .pubPromo {
+    display: block;
   }
   .trailsTable .trailsItem {
     min-width: 8em;
