@@ -38,7 +38,8 @@ export function corsHeaders(): Record<string, string> {
   return {
     "access-control-allow-origin": "*",
     "access-control-allow-methods": "GET, OPTIONS",
-    "access-control-allow-headers": "Content-Type, X-PAYMENT, PAYMENT-SIGNATURE, X-Payment-Refetch",
+    "access-control-allow-headers":
+      "Content-Type, X-PAYMENT, PAYMENT-SIGNATURE, X-Payment-Refetch, Poppy-Session, Poppy-Version, Poppy-Extensions",
     "access-control-expose-headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Delivery-Receipt",
   };
 }
