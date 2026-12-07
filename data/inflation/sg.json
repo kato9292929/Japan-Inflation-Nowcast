@@ -4,7 +4,7 @@
   "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M213751",
   "as_of": "2026-10",
   "released_at": null,
-  "fetched_at": "2026-12-06T08:14:09.295603+00:00",
+  "fetched_at": "2026-12-07T08:58:40.521827+00:00",
   "frequency": "monthly",
   "cpi_yoy": 1.9,
   "cpi_index": {
@@ -27,6 +27,6 @@
   "status": "ok",
   "stale": false,
   "stale_reasons": [],
-  "last_attempt_at": "2026-12-06T08:14:05.165282+00:00",
+  "last_attempt_at": "2026-12-07T08:58:38.348585+00:00",
   "last_error": null
 }
