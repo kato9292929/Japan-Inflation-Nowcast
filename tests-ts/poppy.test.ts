@@ -151,3 +151,34 @@ it("Poppy-Session 付きでも latest は 200、series・movers は同じ 402 �
   ]);
   for (const line of logs) expect(line).not.toContain(SECRET_SIG);
 });
+
+it("brief は $0.05 の 402 を返し、OpenAPI・discovery・poppy.json に同じ価格で載る", async () => {
+  const brief = await import("@/app/api/jin/brief/route");
+  const res = await brief.GET(new NextRequest("https://jin.x402jp.com/api/jin/brief", { headers: { "poppy-session": SESSION } }));
+  expect(res.status).toBe(402);
+  const req = JSON.parse(Buffer.from(res.headers.get("PAYMENT-REQUIRED")!, "base64").toString());
+  expect(req.accepts[0]).toMatchObject({ network, payTo: "4s8XQC2WzRfgH8Xiep7ybnCW11VKRCMwxQF6jknx3VPf", amount: "50000" });
+  expect(facilitator.settle).not.toHaveBeenCalled();
+
+  const openapi = await (await (await import("@/app/openapi.json/route")).GET(new Request("https://jin.x402jp.com/openapi.json"))).json();
+  expect(openapi.paths["/api/jin/brief"].get["x-x402"].price).toBe("$0.05");
+  const discovery = await (await (await import("@/app/.well-known/x402.json/route")).GET(new Request("https://jin.x402jp.com/.well-known/x402.json"))).json();
+  expect(discovery.endpoints).toContainEqual({ resource: "https://jin.x402jp.com/api/jin/brief", price: "$0.05", free: false });
+  const poppy = await (await (await import("@/app/.well-known/poppy.json/route")).GET(new Request("https://jin.x402jp.com/.well-known/poppy.json"))).json();
+  expect(poppy.apis[0].description).toMatch(/\/api\/jin\/brief/);
+  expect(poppyLogs().some((r) => r.route === "/api/jin/brief" && r.poppy_session)).toBe(true);
+});
+
+it("brief の中身：最新週が既定、項目ごとに出典と照合の有無、JIN の最新値が付く。無い週は 404", async () => {
+  const { getWeeklyBrief } = await import("@/lib/weekly-brief");
+  const body = getWeeklyBrief(null);
+  if ("error" in body) throw new Error("brief missing");
+  expect(body.week_of).toBe(body.available_weeks[body.available_weeks.length - 1]);
+  for (const item of body.items) {
+    expect(item.source_url).toMatch(/^https:\/\//);
+    expect(["primary_checked", "press_only"]).toContain(item.verification);
+    expect(item.figures.length).toBeGreaterThan(0);
+  }
+  expect(body.jin_latest.as_of).toBeTruthy();
+  expect(getWeeklyBrief("1999-01-01")).toMatchObject({ error: "week_not_found" });
+});

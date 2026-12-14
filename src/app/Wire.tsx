@@ -159,6 +159,13 @@ export default function Wire({
                 </li>
                 <li className={styles.epRow}>
                   <div className={styles.epTop}>
+                    <code className={`${styles.epPath} mono`}>GET /api/jin/brief</code>
+                    <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.05</span>
+                  </div>
+                  <span className={styles.epDesc}>食品インフレの週次の整理。一次資料で照合した数字と報道の数字を分け、JIN との関係と公表予定を付ける。</span>
+                </li>
+                <li className={styles.epRow}>
+                  <div className={styles.epTop}>
                     <code className={`${styles.epPath} mono`}>GET /api/jin/series</code>
                     <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.01</span>
                   </div>

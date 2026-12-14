@@ -1,6 +1,6 @@
 // JIN の公開 API の OpenAPI 3.1 定義（/openapi.json で配る。poppy.json の apis から参照する）。
 // 価格・ネットワーク・資産・payTo は実際の 402 と同じ設定から入れる（手で書き写さない）。
-import { JIN_MOVERS_PRICE, JIN_SERIES_PRICE } from "./jin-prices";
+import { JIN_BRIEF_PRICE, JIN_MOVERS_PRICE, JIN_SERIES_PRICE } from "./jin-prices";
 import { PAY_TO, SOLANA_NETWORK, USDC_ASSET } from "./x402-config";
 
 const NOTICE =
@@ -98,6 +98,60 @@ export function openApiDocument(origin: string) {
               },
             },
           },
+        },
+      },
+      "/api/jin/brief": {
+        get: {
+          operationId: "getWeeklyBrief",
+          summary: `Weekly Japan food-inflation brief (paid, ${JIN_BRIEF_PRICE} via x402)`,
+          description:
+            "This week's releases relevant to Japanese food prices (BOJ CGPI, MIC household survey, MAFF vegetable and rice prices, " +
+            "and others), each with its figures, publisher and source URL. verification = primary_checked means the figures were " +
+            "checked against the primary source; press_only means they come from press reports and were not checked. Also returns " +
+            "how the releases relate to the JIN store-front index (with caveats such as observation dates), upcoming release dates, " +
+            `and the latest JIN values. Default: the latest week; ?week=YYYY-MM-DD for an earlier one. ${paid(JIN_BRIEF_PRICE)}`,
+          parameters: [{ name: "week", in: "query", required: false, schema: { type: "string", format: "date" } }],
+          responses: {
+            "200": {
+              description: "Weekly brief (after payment)",
+              headers: PAID_OK_HEADERS,
+              content: {
+                "application/json": {
+                  schema: {
+                    type: "object",
+                    properties: {
+                      week_of: { type: "string", format: "date" },
+                      period: { type: "object", properties: { from: { type: "string" }, to: { type: "string" } } },
+                      available_weeks: { type: "array", items: { type: "string", format: "date" } },
+                      items: {
+                        type: "array",
+                        items: {
+                          type: "object",
+                          properties: {
+                            id: { type: "string" },
+                            topic: { type: "string" },
+                            released_on: { type: "string", format: "date" },
+                            publisher: { type: "string" },
+                            source_kind: { type: "string", enum: ["official", "private", "press"] },
+                            source_url: { type: "string" },
+                            verification: { type: "string", enum: ["primary_checked", "press_only"] },
+                            figures: { type: "array", items: { type: "object" } },
+                          },
+                        },
+                      },
+                      jin_relation: { type: "object" },
+                      upcoming: { type: "array", items: { type: "object" } },
+                      jin_latest: { type: "object" },
+                    },
+                  },
+                },
+              },
+            },
+            "402": PAYMENT_REQUIRED,
+            "404": { description: "No brief for that week (not charged); the body lists available_weeks." },
+            "503": SERVICE_UNAVAILABLE,
+          },
+          "x-x402": { price: JIN_BRIEF_PRICE, network: SOLANA_NETWORK, asset: USDC_ASSET, payTo: PAY_TO },
         },
       },
       "/api/jin/series": {

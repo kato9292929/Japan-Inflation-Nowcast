@@ -4,7 +4,7 @@
 // ここでは観測のためにリクエストごとに 1 行だけログを出す。トークン全体・署名・本文は残さず、
 // Session JWT は検証せずに読んで iss（ペイロード）と typ・kid（ヘッダー）だけを出す。
 
-import { JIN_MOVERS_PRICE, JIN_SERIES_PRICE } from "./jin-prices";
+import { JIN_BRIEF_PRICE, JIN_MOVERS_PRICE, JIN_SERIES_PRICE } from "./jin-prices";
 
 export const POPPY_VERSION = "1.0";
 
@@ -84,8 +84,9 @@ export function poppyDocument(host: string) {
         url: `https://${host}/openapi.json`,
         description:
           "Japan food price nowcast for Tokyo (a store-front observation index, not the official CPI). " +
-          "GET /api/jin/latest is free. GET /api/jin/series (full daily history, " +
-          `${JIN_SERIES_PRICE}) and GET /api/jin/movers (item-level moves, ${JIN_MOVERS_PRICE}) answer HTTP 402 ` +
+          "GET /api/jin/latest is free. GET /api/jin/brief (weekly food-inflation brief with figures checked " +
+          `against primary sources, ${JIN_BRIEF_PRICE}), GET /api/jin/series (full daily history, ${JIN_SERIES_PRICE}) ` +
+          `and GET /api/jin/movers (item-level moves, ${JIN_MOVERS_PRICE}) answer HTTP 402 ` +
           "and require an x402 payment in USDC on Solana; retry with the PAYMENT-SIGNATURE header.",
       },
     ],
