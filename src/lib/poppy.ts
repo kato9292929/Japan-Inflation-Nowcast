@@ -4,7 +4,13 @@
 // ここでは観測のためにリクエストごとに 1 行だけログを出す。トークン全体・署名・本文は残さず、
 // Session JWT は検証せずに読んで iss（ペイロード）と typ・kid（ヘッダー）だけを出す。
 
-import { JIN_MOVERS_PRICE, JIN_SERIES_PRICE } from "./jin-prices";
+import { JIN_BRIEF_ITEM_PRICE, JIN_BRIEF_PRICE, JIN_MOVERS_PRICE, JIN_SERIES_PRICE, l402PriceSats } from "./jin-prices";
+import { l402Configured } from "./l402";
+import { basePayTo } from "./x402-config";
+
+// 載せるのは今の設定で出せる払い方だけ。
+const payNetworks = () => (basePayTo() ? "Solana or Base" : "Solana");
+const lightningListed = () => l402Configured() && !!l402PriceSats("L402_PRICE_SATS_BRIEF_ITEM");
 
 export const POPPY_VERSION = "1.0";
 
@@ -84,9 +90,12 @@ export function poppyDocument(host: string) {
         url: `https://${host}/openapi.json`,
         description:
           "Japan food price nowcast for Tokyo (a store-front observation index, not the official CPI). " +
-          "GET /api/jin/latest is free. GET /api/jin/series (full daily history, " +
-          `${JIN_SERIES_PRICE}) and GET /api/jin/movers (item-level moves, ${JIN_MOVERS_PRICE}) answer HTTP 402 ` +
-          "and require an x402 payment in USDC on Solana; retry with the PAYMENT-SIGNATURE header.",
+          "GET /api/jin/latest and GET /api/jin/brief/items (the weekly brief's item list) are free. " +
+          `GET /api/jin/brief/{item} (one item of the weekly food-inflation brief, figures checked against primary sources, ${JIN_BRIEF_ITEM_PRICE}), ` +
+          `GET /api/jin/brief (all items, ${JIN_BRIEF_PRICE}), GET /api/jin/series (full daily history, ${JIN_SERIES_PRICE}) ` +
+          `and GET /api/jin/movers (item-level moves, ${JIN_MOVERS_PRICE}) answer HTTP 402 ` +
+          `and require an x402 payment in USDC on ${payNetworks()}; retry with the PAYMENT-SIGNATURE header.` +
+          (lightningListed() ? " The same 402 also offers Lightning (L402) in WWW-Authenticate." : ""),
       },
     ],
   };

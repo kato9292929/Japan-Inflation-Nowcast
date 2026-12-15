@@ -83,9 +83,11 @@ it("OpenAPI の価格・ネットワーク・資産・payTo は 402 の設定と
   expect(doc.paths["/api/jin/latest"].get["x-x402"]).toBeUndefined();
   expect(doc.paths["/api/jin/series"].get["x-x402"]).toEqual({
     price: "$0.01", network: SOLANA_NETWORK, asset: USDC_ASSET, payTo: PAY_TO,
+    accepts: [{ network: SOLANA_NETWORK, asset: USDC_ASSET, payTo: PAY_TO }],
   });
   expect(doc.paths["/api/jin/movers"].get["x-x402"]).toEqual({
     price: "$0.02", network: SOLANA_NETWORK, asset: USDC_ASSET, payTo: PAY_TO,
+    accepts: [{ network: SOLANA_NETWORK, asset: USDC_ASSET, payTo: PAY_TO }],
   });
   expect(PAY_TO).toBe("4s8XQC2WzRfgH8Xiep7ybnCW11VKRCMwxQF6jknx3VPf");
 });
@@ -150,4 +152,38 @@ it("Poppy-Session 付きでも latest は 200、series・movers は同じ 402 �
     ["/api/jin/movers", false],
   ]);
   for (const line of logs) expect(line).not.toContain(SECRET_SIG);
+});
+
+it("brief は $0.05 の 402 を返し、OpenAPI・discovery・poppy.json に同じ価格で載る", async () => {
+  const brief = await import("@/app/api/jin/brief/route");
+  const res = await brief.GET(new NextRequest("https://jin.x402jp.com/api/jin/brief", { headers: { "poppy-session": SESSION } }));
+  expect(res.status).toBe(402);
+  const req = JSON.parse(Buffer.from(res.headers.get("PAYMENT-REQUIRED")!, "base64").toString());
+  expect(req.accepts[0]).toMatchObject({ network, payTo: "4s8XQC2WzRfgH8Xiep7ybnCW11VKRCMwxQF6jknx3VPf", amount: "50000" });
+  expect(facilitator.settle).not.toHaveBeenCalled();
+
+  const openapi = await (await (await import("@/app/openapi.json/route")).GET(new Request("https://jin.x402jp.com/openapi.json"))).json();
+  expect(openapi.paths["/api/jin/brief"].get["x-x402"].price).toBe("$0.05");
+  const discovery = await (await (await import("@/app/.well-known/x402.json/route")).GET(new Request("https://jin.x402jp.com/.well-known/x402.json"))).json();
+  expect(discovery.endpoints).toContainEqual(
+    expect.objectContaining({ resource: "https://jin.x402jp.com/api/jin/brief", price: "$0.05", free: false }),
+  );
+  const poppy = await (await (await import("@/app/.well-known/poppy.json/route")).GET(new Request("https://jin.x402jp.com/.well-known/poppy.json"))).json();
+  expect(poppy.apis[0].description).toMatch(/\/api\/jin\/brief/);
+  expect(poppyLogs().some((r) => r.route === "/api/jin/brief" && r.poppy_session)).toBe(true);
+});
+
+it("brief の中身：最新週が既定、数字ごとに出典と照合の有無、jin-relation に JIN の最新値。無い週は null", async () => {
+  const { getWeeklyBrief } = await import("@/lib/weekly-brief");
+  const body = getWeeklyBrief(null);
+  if (!body) throw new Error("brief missing");
+  expect(body.week_of).toBe(body.available_weeks[body.available_weeks.length - 1]);
+  for (const [id, item] of Object.entries(body.items) as [string, { figures?: Record<string, unknown>[] }][]) {
+    for (const f of item.figures ?? []) {
+      expect(f.source_url, id).toMatch(/^https:\/\//);
+      expect(["primary_checked", "press_only"]).toContain(f.verification);
+    }
+  }
+  expect((body.items["jin-relation"] as { jin_latest: { as_of: string } }).jin_latest.as_of).toBeTruthy();
+  expect(getWeeklyBrief("1999-01-01")).toBeNull();
 });

@@ -40,6 +40,7 @@ export default function Wire({
   baseDate,
   coverageNote,
   foodBrief,
+  payMethods,
   children,
 }: {
   items: Item[];
@@ -47,6 +48,8 @@ export default function Wire({
   baseDate: string;
   coverageNote: string;
   foodBrief: FoodBrief;
+  /** 今の設定で払える方法（例："Solana USDC・Base USDC・Lightning"）。ページ側で決める。 */
+  payMethods: string;
   children: ReactNode;
 }) {
   // SSR は必ず "en" で描く（hydration mismatch を出さない）。
@@ -159,6 +162,30 @@ export default function Wire({
                 </li>
                 <li className={styles.epRow}>
                   <div className={styles.epTop}>
+                    <code className={`${styles.epPath} mono`}>GET /api/jin/brief/items</code>
+                    <span className={`${styles.badge} ${styles.badgeFree} mono`}>200 ✓ free</span>
+                  </div>
+                  <span className={styles.epDesc}>食品インフレの週次の整理の項目一覧。項目ごとの URL・価格・払える方法。</span>
+                </li>
+                <li className={styles.epRow}>
+                  <div className={styles.epTop}>
+                    <code className={`${styles.epPath} mono`}>GET /api/jin/brief/{"{item}"}</code>
+                    <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.01</span>
+                  </div>
+                  <span className={styles.epDesc}>
+                    週次の整理の 1 項目（cgpi・vegetables・rice・household・bankruptcy・tankan・consumption-tax・jin-relation・calendar）。
+                    数字ごとに出典と、一次資料で照合済みか報道の数字のままかを付ける。
+                  </span>
+                </li>
+                <li className={styles.epRow}>
+                  <div className={styles.epTop}>
+                    <code className={`${styles.epPath} mono`}>GET /api/jin/brief</code>
+                    <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.05</span>
+                  </div>
+                  <span className={styles.epDesc}>週次の整理の全項目。</span>
+                </li>
+                <li className={styles.epRow}>
+                  <div className={styles.epTop}>
                     <code className={`${styles.epPath} mono`}>GET /api/jin/series</code>
                     <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.01</span>
                   </div>
@@ -182,7 +209,7 @@ export default function Wire({
                 </li>
               </ul>
               <p className={styles.epNote}>
-                決済は Solana USDC。discovery は{" "}
+                決済は {payMethods}。discovery は{" "}
                 <a className={`${styles.goldLink} mono`} href="/.well-known/x402.json">
                   /.well-known/x402.json
                 </a>
