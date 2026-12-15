@@ -15,6 +15,7 @@
     "@payai/facilitator": "^2.4.3",
     "@solana/kit": "^8.6.0",
     "@x402/core": "^2.29.0",
+    "@x402/evm": "^2.29.0",
     "@x402/next": "^2.29.0",
     "@x402/svm": "^2.29.0",
     "@x402jp/delivery-receipt-seller": "^0.1.1",

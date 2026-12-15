@@ -6,6 +6,17 @@ import { getJinLatest } from "@/lib/jin-data";
 import jin from "@/data/jin_public.json";
 import upstream from "@/data/upstream.json";
 import foodBrief from "@/data/food_brief.json";
+import { basePayTo } from "@/lib/x402-config";
+import { l402Configured } from "@/lib/l402";
+import { l402PriceSats } from "@/lib/jin-prices";
+
+// 載せるのは今の設定で出せる払い方だけ（Base は受取アドレス、Lightning は phoenixd 等と sats の価格がそろったとき）。
+function payMethodsLabel(): string {
+  const m = ["Solana USDC"];
+  if (basePayTo()) m.push("Base USDC");
+  if (l402Configured() && l402PriceSats("L402_PRICE_SATS_BRIEF_ITEM")) m.push("Lightning（L402）");
+  return m.join("・");
+}
 
 // 観測トレイル（excl_promo）。観測値のみ・予測ではない。固定基準 100。
 function Sparkline({ data }: { data: number[] }) {
@@ -52,6 +63,7 @@ export default function Home() {
       baseDate={latest.base_date}
       coverageNote={latest.coverage_note}
       foodBrief={foodBrief}
+      payMethods={payMethodsLabel()}
     >
       {/* 2. 食品物価の観測（記事の下）。ドメイン言語固定・言語切替の対象外。 */}
       <section id="food" className={styles.jin}>

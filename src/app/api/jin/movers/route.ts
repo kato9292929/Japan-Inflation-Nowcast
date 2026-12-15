@@ -1,16 +1,16 @@
-// GET /api/jin/movers — $0.02・Solana paywall（native withX402）。指定日（既定は最新日）の mover SKU。
+// GET /api/jin/movers — $0.02。x402（Solana USDC・Base USDC）と L402（Lightning）。指定日（既定は最新日）の mover SKU。
 // promo_tag は観測事実のみ。確率・予測は含めない。
 import { getJinMovers } from "@/lib/jin-data";
 import { JIN_MOVERS_PRICE } from "@/lib/jin-prices";
 import { withPoppyLog } from "@/lib/poppy";
-import { corsPreflight, withSolanaOnlyPaywall } from "@/lib/x402-route";
+import { corsPreflight, withPaywall } from "@/lib/x402-route";
 import { NextResponse, type NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Poppy-Session は検証せずに受け付ける（Session の情報を使わない）。ログを出すだけで、決済の処理は変えない。
-export const GET = withPoppyLog("/api/jin/movers", withSolanaOnlyPaywall(
+export const GET = withPoppyLog("/api/jin/movers", withPaywall(
   (req: NextRequest) => {
     const date = new URL(req.url).searchParams.get("date");
     return NextResponse.json(getJinMovers(date));
@@ -21,6 +21,12 @@ export const GET = withPoppyLog("/api/jin/movers", withSolanaOnlyPaywall(
       "JIN daily inflation nowcast movers: per-day mover SKUs vs base date, with promo tags. " +
       "Single-store observation, not a forecast.",
     resourcePath: "/api/jin/movers",
+    base: true,
+    l402: {
+      priceKey: "L402_PRICE_SATS_MOVERS",
+      scope: () => ({ path: "/api/jin/movers" }),
+      invoiceDescription: () => "JIN movers",
+    },
   },
 ));
 
