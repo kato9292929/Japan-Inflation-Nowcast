@@ -286,3 +286,15 @@ it("jin-relation は直した書き方と JIN の最新値を返す", async () =
   expect(text).toContain("特売除く系列で酒類・飲料・魚介類が未観測（未観測ウエイト30％）、特売込み系列で酒類・魚介類が未観測（同20％）");
   expect(item.jin_latest.as_of).toBeTruthy();
 });
+
+it("Base・L402 の設定が無いときは、discovery・一覧・OpenAPI・poppy.json に Lightning と Base の記載が無い", async () => {
+  const texts = [
+    await (await (await import("@/app/.well-known/x402.json/route")).GET(new Request("https://jin.x402jp.com/.well-known/x402.json"))).text(),
+    await (await (await import("@/app/api/jin/brief/items/route")).GET(new Request("https://jin.x402jp.com/api/jin/brief/items"))).text(),
+    await (await (await import("@/app/openapi.json/route")).GET(new Request("https://jin.x402jp.com/openapi.json"))).text(),
+    await (await (await import("@/app/.well-known/poppy.json/route")).GET(new Request("https://jin.x402jp.com/.well-known/poppy.json"))).text(),
+  ];
+  for (const t of texts) {
+    expect(t).not.toMatch(/lightning|l402|price_sats|eip155|usdc on base|0x833589/i);
+  }
+});

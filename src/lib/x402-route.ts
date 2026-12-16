@@ -246,6 +246,12 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
 /** 公的 CPI（/api/inflation/*）用の旧名。base・l402 を渡さなければ Solana だけ。 */
 export const withSolanaOnlyPaywall = withPaywall;
 
+/** L402 を今出せるときだけ { price_sats } を返す（出せないときは項目ごと載せない）。 */
+export function l402PriceField(key: L402PriceKey): { price_sats?: number } {
+  const sats = l402PriceSats(key);
+  return sats && l402Configured() ? { price_sats: sats } : {};
+}
+
 /** 今この設定で出せる払い方（discovery・OpenAPI・項目一覧用。設定があるものだけ）。 */
 export function paymentMethods(opts: { base?: boolean; l402PriceKey?: L402PriceKey }) {
   const methods: Record<string, unknown>[] = [
