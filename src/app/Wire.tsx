@@ -158,14 +158,14 @@ export default function Wire({
                     <code className={`${styles.epPath} mono`}>GET /api/jin/latest</code>
                     <span className={`${styles.badge} ${styles.badgeFree} mono`}>200 ✓ free</span>
                   </div>
-                  <span className={styles.epDesc}>最新観測日の指数。観測値 + matched + 方法論。</span>
+                  <span className={styles.epDesc}>Index on the latest observation date: values, matched SKUs and methodology.</span>
                 </li>
                 <li className={styles.epRow}>
                   <div className={styles.epTop}>
                     <code className={`${styles.epPath} mono`}>GET /api/jin/brief/items</code>
                     <span className={`${styles.badge} ${styles.badgeFree} mono`}>200 ✓ free</span>
                   </div>
-                  <span className={styles.epDesc}>食品インフレの週次の整理の項目一覧。項目ごとの URL・価格・払える方法。</span>
+                  <span className={styles.epDesc}>Items of the weekly food-inflation brief, with each item&apos;s URL, price and payment method.</span>
                 </li>
                 <li className={styles.epRow}>
                   <div className={styles.epTop}>
@@ -173,8 +173,9 @@ export default function Wire({
                     <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.01</span>
                   </div>
                   <span className={styles.epDesc}>
-                    週次の整理の 1 項目（cgpi・vegetables・rice・household・bankruptcy・tankan・consumption-tax・jin-relation・calendar）。
-                    数字ごとに出典と、一次資料で照合済みか報道の数字のままかを付ける。
+                    One item of the weekly brief (cgpi, vegetables, rice, household, bankruptcy, tankan, consumption-tax,
+                    jin-relation, calendar). Each figure carries its source and whether it was checked against the primary
+                    source or is as reported in the press.
                   </span>
                 </li>
                 <li className={styles.epRow}>
@@ -182,21 +183,21 @@ export default function Wire({
                     <code className={`${styles.epPath} mono`}>GET /api/jin/brief</code>
                     <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.05</span>
                   </div>
-                  <span className={styles.epDesc}>週次の整理の全項目。</span>
+                  <span className={styles.epDesc}>All items of the weekly brief.</span>
                 </li>
                 <li className={styles.epRow}>
                   <div className={styles.epTop}>
                     <code className={`${styles.epPath} mono`}>GET /api/jin/series</code>
                     <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.01</span>
                   </div>
-                  <span className={styles.epDesc}>指数の時系列。機械向け。</span>
+                  <span className={styles.epDesc}>Daily index series, for machines.</span>
                 </li>
                 <li className={styles.epRow}>
                   <div className={styles.epTop}>
                     <code className={`${styles.epPath} mono`}>GET /api/jin/movers</code>
                     <span className={`${styles.badge} mono`}>HTTP/1.1 402 ✓ $0.02</span>
                   </div>
-                  <span className={styles.epDesc}>その日動いた品目。特売タグ付き。機械向け。</span>
+                  <span className={styles.epDesc}>Items that moved on a date, with promo tags, for machines.</span>
                 </li>
                 <li className={styles.epRow}>
                   <div className={styles.epTop}>
@@ -204,16 +205,16 @@ export default function Wire({
                     <span className={`${styles.badge} ${styles.badgeFree} mono`}>200 ✓ free</span>
                   </div>
                   <span className={styles.epDesc}>
-                    MCP サーバ（読み取り専用）。Claude などのエージェントから指数・品目・公的 CPI を引ける。
+                    Read-only MCP server. Agents such as Claude can query the index, item moves and official CPI.
                   </span>
                 </li>
               </ul>
               <p className={styles.epNote}>
-                決済は {payMethods}。discovery は{" "}
+                Payment: {payMethods}. Discovery:{" "}
                 <a className={`${styles.goldLink} mono`} href="/.well-known/x402.json">
                   /.well-known/x402.json
                 </a>
-                。
+                .
               </p>
             </article>
 

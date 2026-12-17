@@ -14,8 +14,8 @@ import { l402PriceSats } from "@/lib/jin-prices";
 function payMethodsLabel(): string {
   const m = ["Solana USDC"];
   if (basePayTo()) m.push("Base USDC");
-  if (l402Configured() && l402PriceSats("L402_PRICE_SATS_BRIEF_ITEM")) m.push("Lightning（L402）");
-  return m.join("・");
+  if (l402Configured() && l402PriceSats("L402_PRICE_SATS_BRIEF_ITEM")) m.push("Lightning (L402)");
+  return m.join(", ");
 }
 
 // 観測トレイル（excl_promo）。観測値のみ・予測ではない。固定基準 100。

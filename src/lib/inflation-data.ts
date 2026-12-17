@@ -54,7 +54,7 @@ export function validateRecord(input: unknown, country: Country): InflationRecor
     || (r.cpi_index.base_year !== null && (!Number.isInteger(r.cpi_index.base_year)
       || r.cpi_index.base_year < 1900 || r.cpi_index.base_year > 2100))
     || r.units?.cpi_yoy !== "percent" || r.units?.food_yoy !== "percent" || r.units?.cpi_index !== "index") {
-    throw new Error("公的CPIの保存形式が不正です");
+    throw new Error("invalid stored official CPI record");
   }
   for (const metric of ["cpi_yoy", "cpi_index", "food_yoy"] as const) {
     const status = r.metric_status?.[metric];
@@ -62,14 +62,14 @@ export function validateRecord(input: unknown, country: Country): InflationRecor
     if (!["not_fetched", "not_supported", "available"].includes(status)
       || (status === "available") !== (value !== null)
       || (metric !== "food_yoy" && status === "not_supported")) {
-      throw new Error("指標の状態と値が一致しません");
+      throw new Error("metric status does not match its value");
     }
   }
   const hasValue = [r.cpi_yoy, r.cpi_index.value, r.food_yoy].some((v) => v !== null);
   if ((hasValue && (!r.as_of || !r.fetched_at || !r.cpi_index.base_year))
     || (r.status === "not_fetched" && hasValue)
     || (r.status === "ok" && (!hasValue || r.cpi_yoy === null || r.cpi_index.value === null))) {
-    throw new Error("公的CPIの来歴が不正です");
+    throw new Error("invalid official CPI provenance");
   }
   return r;
 }

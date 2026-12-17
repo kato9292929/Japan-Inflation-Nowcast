@@ -57,26 +57,31 @@ describe("MCP サーバ", () => {
     expect(data.notice).toContain("not the official CPI");
     expect(data.as_of).toBe(jin.latest.as_of);
     expect(data.index).toEqual(jin.latest.index);
-    expect(data.imputed_categories).toEqual(jin.latest.imputed_categories);
+    expect(data.imputed_categories).toEqual({
+      excl_promo: ["Alcoholic beverages", "Non-alcoholic beverages", "Fish & seafood"],
+      incl_promo: ["Alcoholic beverages", "Fish & seafood"],
+    });
   });
 
   it("系列は from/to で絞れる", async () => {
     const all = await call("get_nowcast_series");
-    expect(all.data.series).toEqual(jin.series);
+    expect(all.data.series.map((r: { date: string; excl: number }) => [r.date, r.excl])).toEqual(
+      jin.series.map((r) => [r.date, r.excl]),
+    );
     const part = await call("get_nowcast_series", { from: "2026-08-01", to: "2026-09-30" });
     expect(part.data.series.map((r: { date: string }) => r.date)).toEqual(["2026-08-18", "2026-09-16"]);
   });
 
-  it("品目別の動きは movers_by_date と一致し、英語名と欠けた分類が付く", async () => {
+  it("品目別の動きは movers_by_date と一致し、品名・分類名は英語だけ", async () => {
     const { data } = await call("get_item_moves");
     const src = jin.movers_by_date["2026-10-19" as keyof typeof jin.movers_by_date];
     expect(data.date).toBe("2026-10-19");
     expect(data.count).toBe(src.length);
     expect(data.moves.map((m: { pct_vs_base: number }) => m.pct_vs_base)).toEqual(src.map((m) => m.pct));
-    expect(data.moves.every((m: { item_en: string | null }) => m.item_en)).toBe(true);
-    expect(data.unobserved_categories.excl_promo).toEqual(["酒類", "飲料", "魚介類"]);
-    const komatsuna = data.moves.find((m: { item: string }) => m.item === "国内産 小松菜 1袋");
-    expect(komatsuna).toMatchObject({ item_en: "Domestic komatsuna, 1 bag", category_en: "Vegetables & seaweed" });
+    expect(data.unobserved_categories.excl_promo).toEqual(["Alcoholic beverages", "Non-alcoholic beverages", "Fish & seafood"]);
+    const komatsuna = data.moves.find((m: { item: string }) => m.item === "Domestic komatsuna, 1 bag");
+    expect(komatsuna).toMatchObject({ category: "Vegetables & seaweed" });
+    expect(komatsuna.item_en).toBeUndefined();
   });
 
   it("観測の無い日はエラーにし、観測日の一覧を返す", async () => {

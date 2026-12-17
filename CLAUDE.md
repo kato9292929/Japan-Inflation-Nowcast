@@ -12,6 +12,7 @@
 * methodology_version は v1 のまま運用する。v2（直近の観測値で埋める方式）に切り替えるのは、欠けた中分類を 2026-10-19 以降の観測日の値で実際に埋める日（components の `imputed_from` に日付が入る日）が初めて出たとき。その日を `methodology/generate.py` の `VERSION_HISTORY` の v2 の適用日に入れる。欠けた分類を外して配り直しただけの日は v1 と同じ計算なので v1 のままにする。
 * 観測の生データ（`basket_YYYYMMDD.csv` と名寄せ表）は、非公開リポジトリ `kato9292929/jin-observations` に観測日ごとにコミットする。このリポジトリは公開なので、生データをここにコミットしない（§8）。`jin-observations` がセッションに無いときは、取り込みの前に運用者へ 1 回だけ追加を依頼する。
 * 観測店舗の名前（チェーン名・店名・ネットスーパー名・運営会社名・プライベートブランド名）は、リポジトリ・配信・MCP・フロント・コミットメッセージ・ブランチ名・PR のどこにも書かない。このリポジトリは公開。表示は「東京の中堅スーパー 1 店舗」（英語は "a mid-tier supermarket in Tokyo"）、品名のプライベートブランド名は「PB」と書く。照合は `lib/store_privacy.py`（語の SHA-256 だけを持つ）と `tests/test_no_store_names.py` が行い、書き出し（`jobs/export_public.py`）では品名の PB 名を自動で「PB」に置き換える。
+* API（jin.x402jp.com の各エンドポイント・`/.well-known/x402.json`・OpenAPI・poppy.json・トップページの API 一覧）が返す文字列は英語だけにする。`jin_public.json` の品名・分類名は日本語のまま持ち、API に出すときに `src/data/item_labels_en.json` で英語にする（`src/lib/en.ts`）。観測日を足して新しい品名・分類名が出たら、`item_labels_en.json` に英語名も足す（足りないと `tests-ts/english.test.ts` が落ちる）。週次リサーチ（日本語の .md）を `src/data/weekly_brief.json` に足すときは、英語に訳して入れる。公表元・統計名は公表元の英語版の名称に合わせ、確かめられないものは直訳だけにする。
 * 観測日を足すときの順序: `jin-observations` から基準日と過去の観測日の CSV を取り込む → その日の CSV を取り込み `jin-observations` にコミット → `jin-daily` → 過去日の行を残して `jin_public.json` を更新 → `src/data/food_brief.json` を更新 → PR。マージは運用者がする。
 
 ## 使い方（Claude Code への投げ方）

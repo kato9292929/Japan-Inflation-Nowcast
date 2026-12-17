@@ -126,10 +126,12 @@ def compute_spread(cgpi, jin, jin_incl=None, cgpi_mode="yoy", base_date=None, ji
                 promo = {
                     "excl_minus_incl_pt": absorb,
                     "as_of": str(i_date.date()),
-                    "reading": ("特売が基調(excl)の上昇を店頭でどれだけ吸収/隠しているか。"
-                                "プラスが大きいほど特売が転嫁を覆い隠している"
-                                "（『補助金で物価が見えにくい』の民間・特売版）。"),
-                    "caveat": "短窓では日次特売のオンオフでぶれる。方向の観測用。",
+                    # 配信は英語のみ（API 英語化）
+                    "reading": ("How much promotions absorb or hide the rise of the core (excl) series at the store. "
+                                "The larger the positive value, the more promotions mask pass-through "
+                                "(a private, promotion-driven analogue of subsidies obscuring prices)."),
+                    "caveat": ("Over a short window this swings with daily promotions switching on and off. "
+                               "Use it to observe direction only."),
                 }
 
     # ---- gap ----
@@ -141,10 +143,12 @@ def compute_spread(cgpi, jin, jin_incl=None, cgpi_mode="yoy", base_date=None, ji
             "status": "not_comparable",
             "upstream_minus_downstream_pt": None,
             "maturity": "short_window",
-            "reading": (f"上流CGPI YoY {up['yoy_pct']:+.1f}% に対し、店頭は base比 "
-                        f"{down['cum_pct_since_base']:+.2f}%({window_days}日)。"
-                        "窓が短く年率比較は不能。転嫁の到達度はcum_pct_since_baseで追う。"),
-            "caveat": "月次が2点貯まった時点でMoM年率のgap(maturing)に自動昇格する。",
+            "reading": (f"Upstream CGPI YoY {up['yoy_pct']:+.1f}% versus store prices "
+                        f"{down['cum_pct_since_base']:+.2f}% vs base ({window_days} days). "
+                        "The window is too short for an annualized comparison; "
+                        "track pass-through with cum_pct_since_base."),
+            "caveat": ("Automatically upgrades to an annualized MoM gap (maturing) "
+                       "once two monthly points are available."),
         }
     elif down_rate is not None:
         gap_pt = round(up["yoy_pct"] - down_rate, 2)
@@ -152,10 +156,11 @@ def compute_spread(cgpi, jin, jin_incl=None, cgpi_mode="yoy", base_date=None, ji
             "status": "ok",
             "upstream_minus_downstream_pt": gap_pt,
             "maturity": maturity,
-            "reading": ("上流CGPI YoY と下流インフレ率の差。プラスが大きいほど"
-                        "『転嫁の残り燃料』が大きい＝店頭がまだ追いついていない"),
-            "caveat": ("maturing: 下流はMoM年率。単月ぶれに注意。" if maturity == "maturing"
-                       else "full_yoy: 上流・下流ともYoY。比較可能。"),
+            "reading": ("Upstream CGPI YoY minus the downstream inflation rate. The larger the positive value, "
+                        "the more pass-through is still to come (store prices have not caught up yet)."),
+            "caveat": ("maturing: downstream is an annualized MoM rate; beware of single-month swings."
+                       if maturity == "maturing"
+                       else "full_yoy: both upstream and downstream are YoY and comparable."),
         }
     else:
         gap = None
