@@ -1,6 +1,7 @@
 // GET /api/jin/series — $0.01。x402（Solana USDC・Base USDC）と L402（Lightning）。指数時系列（from/to クエリ）。
 import { getJinSeries } from "@/lib/jin-data";
 import { JIN_SERIES_PRICE } from "@/lib/jin-prices";
+import { checkSeriesQuery } from "@/lib/jin-query";
 import { withPoppyLog } from "@/lib/poppy";
 import { corsPreflight, withPaywall } from "@/lib/x402-route";
 import { NextResponse, type NextRequest } from "next/server";
@@ -9,7 +10,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Poppy-Session は検証せずに受け付ける（Session の情報を使わない）。ログを出すだけで、決済の処理は変えない。
-export const GET = withPoppyLog("/api/jin/series", withPaywall(
+const paid = withPaywall(
   (req: NextRequest) => {
     const q = new URL(req.url).searchParams;
     return NextResponse.json(getJinSeries(q.get("from"), q.get("to")));
@@ -27,6 +28,11 @@ export const GET = withPoppyLog("/api/jin/series", withPaywall(
       invoiceDescription: () => "JIN series",
     },
   },
-));
+);
+
+// 形の違う日付・データの無い範囲は 402 を出す前に 4xx（支払いをさせない。払った後の再送でも settle しない）。
+export const GET = withPoppyLog("/api/jin/series", async (req: NextRequest) =>
+  checkSeriesQuery(new URL(req.url).searchParams) ?? paid(req),
+);
 
 export const OPTIONS = () => corsPreflight();
