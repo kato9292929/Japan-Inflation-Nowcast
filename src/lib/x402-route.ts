@@ -74,7 +74,7 @@ export function corsHeaders(): Record<string, string> {
     "access-control-allow-origin": "*",
     "access-control-allow-methods": "GET, OPTIONS",
     "access-control-allow-headers":
-      "Content-Type, Authorization, X-PAYMENT, PAYMENT-SIGNATURE, X-Payment-Refetch, Poppy-Session, Poppy-Version, Poppy-Extensions",
+      "Content-Type, Authorization, X-PAYMENT, PAYMENT-SIGNATURE, X-Payment-Refetch, X-Payment-Refetch-Proof, Poppy-Session, Poppy-Version, Poppy-Extensions",
     "access-control-expose-headers":
       "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Delivery-Receipt, WWW-Authenticate",
   };
@@ -86,6 +86,12 @@ export function corsPreflight(): NextResponse {
 
 function applyCors(res: NextResponse): NextResponse {
   for (const [k, v] of Object.entries(corsHeaders())) res.headers.set(k, v);
+  return res;
+}
+
+/** 有料の 200 は CDN・中間のキャッシュに載せない（払っていない人に同じ本文が配られないように）。 */
+function noStoreIfPaid(res: NextResponse): NextResponse {
+  if (res.status === 200) res.headers.set("cache-control", "no-store");
   return res;
 }
 
@@ -248,7 +254,7 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
     if (opts.l402 && hasL402Authorization(req) && l402PriceSats(opts.l402.priceKey) && l402Configured()) {
       const scope = opts.l402.scope(req);
       const result = await verifyL402(req, scope.path, new URL(req.url).searchParams.get("week"));
-      if (result.ok) return applyCors(toNext(await handler(req, { method: "l402", week: result.week })));
+      if (result.ok) return noStoreIfPaid(applyCors(toNext(await handler(req, { method: "l402", week: result.week }))));
       l402Failure = result.reason;
     }
 
@@ -269,7 +275,7 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
     if (tx) await logSale(tx, priceToAtomic(opts.price));
     const out = await addL402(req, await addNearIntents(res));
     if (l402Failure && out.status === 402) out.headers.set("x-l402-error", l402Failure);
-    return applyCors(out);
+    return noStoreIfPaid(applyCors(out));
   };
 }
 
