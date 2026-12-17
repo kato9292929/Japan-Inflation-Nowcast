@@ -45,7 +45,7 @@ function itemBody(id: string, item: Record<string, unknown>) {
 function header(b: Brief) {
   return {
     source: "japan-inflation-nowcast",
-    note: brief.note_ja,
+    note: brief.note,
     week_of: b.week_of,
     period: b.period,
     prepared_at: b.prepared_at,

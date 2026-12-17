@@ -282,8 +282,8 @@ it("jin-relation は直した書き方と JIN の最新値を返す", async () =
   const body = getBriefItem(null, "jin-relation")!;
   const item = body.item as { points: { topic: string; text: string }[]; jin_latest: { as_of: string } };
   const text = item.points.map((p) => p.text).join("\n");
-  expect(text).toContain("つや姫5kgの1品だけで−41％");
-  expect(text).toContain("特売除く系列で酒類・飲料・魚介類が未観測（未観測ウエイト30％）、特売込み系列で酒類・魚介類が未観測（同20％）");
+  expect(text).toContain("The only rice item at JIN whose price moved from the base date on October 19 was Yamagata Tsuyahime rice, 5kg, at -41%");
+  expect(text).toContain("Alcoholic beverages, Non-alcoholic beverages and Fish & seafood were not observed in the series excluding promotions (30% of the weight not observed), and Alcoholic beverages and Fish & seafood were not observed in the series including promotions (20%)");
   expect(item.jin_latest.as_of).toBeTruthy();
 });
 

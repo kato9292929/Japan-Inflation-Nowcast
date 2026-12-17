@@ -1278,14 +1278,14 @@
       "status": "not_comparable",
       "upstream_minus_downstream_pt": null,
       "maturity": "short_window",
-      "reading": "上流CGPI YoY +7.1% に対し、店頭は base比 +1.11%(25日)。窓が短く年率比較は不能。転嫁の到達度はcum_pct_since_baseで追う。",
-      "caveat": "月次が2点貯まった時点でMoM年率のgap(maturing)に自動昇格する。"
+      "reading": "Upstream CGPI YoY +7.1% versus store prices +1.11% vs base (25 days). The window is too short for an annualized comparison; track pass-through with cum_pct_since_base.",
+      "caveat": "Automatically upgrades to an annualized MoM gap (maturing) once two monthly points are available."
     },
     "promo_absorption": {
       "excl_minus_incl_pt": 0.1,
       "as_of": "2026-06-29",
-      "reading": "特売が基調(excl)の上昇を店頭でどれだけ吸収/隠しているか。プラスが大きいほど特売が転嫁を覆い隠している（『補助金で物価が見えにくい』の民間・特売版）。",
-      "caveat": "短窓では日次特売のオンオフでぶれる。方向の観測用。"
+      "reading": "How much promotions absorb or hide the rise of the core (excl) series at the store. The larger the positive value, the more promotions mask pass-through (a private, promotion-driven analogue of subsidies obscuring prices).",
+      "caveat": "Over a short window this swings with daily promotions switching on and off. Use it to observe direction only."
     }
   }
 }

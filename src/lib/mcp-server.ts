@@ -4,8 +4,8 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import jin from "@/data/jin_public.json";
-import labelsEn from "@/data/item_labels_en.json";
-import { getJinLatest, getJinSeries } from "./jin-data";
+import { categoriesEn } from "./en";
+import { getJinLatest, getJinSeries, moverEn } from "./jin-data";
 import { COUNTRIES, getInflation } from "./inflation-data";
 
 export const MCP_SERVER_NAME = "jin";
@@ -14,8 +14,7 @@ export const MCP_SERVER_VERSION = "0.1.0";
 export const NOTICE =
   "JIN is an independent store-front observation nowcast, not the official CPI. " +
   "It covers food only, from a single supermarket in the Tokyo area, and is not nationally representative. " +
-  "Values are observations, not forecasts. / JIN は独立の店頭観測による速報で、公式 CPI ではない。" +
-  "食料のみ・東京圏の単一店舗で、全国を代表しない。値は観測値で、予測ではない。";
+  "Values are observations, not forecasts.";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -32,8 +31,6 @@ const fail = (message: string, extra: Json = {}) => ({
 
 const moverDates = () => Object.keys(jin.movers_by_date).sort();
 const seriesDates = () => jin.series.map((r) => r.date);
-const catEn = (c: string) => (labelsEn.categories as Record<string, string>)[c] ?? null;
-const itemEn = (i: string) => (labelsEn.items as Record<string, string>)[i] ?? null;
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
@@ -101,7 +98,7 @@ export function buildMcpServer(): McpServer {
       description:
         "Items whose price on the given observation date differs from the same product on the base date, " +
         "as % change, with promo flag. Defaults to the latest date. Items not listed were either unchanged " +
-        "or not observed that day (the data cannot tell which). Names are Japanese, with English labels.",
+        "or not observed that day (the data cannot tell which). Item and category names are in English.",
       inputSchema: {
         date: z.string().regex(DATE).optional().describe("Observation date, YYYY-MM-DD. Default: latest."),
       },
@@ -117,15 +114,13 @@ export function buildMcpServer(): McpServer {
         date: d,
         base_date: jin.base_date,
         unobserved_categories: {
-          excl_promo: row.imputed_categories_excl ?? [],
-          incl_promo: row.imputed_categories_incl ?? [],
+          excl_promo: categoriesEn((row.imputed_categories_excl as string[] | undefined) ?? []),
+          incl_promo: categoriesEn((row.imputed_categories_incl as string[] | undefined) ?? []),
         },
         count: byDate[d].length,
-        moves: byDate[d].map((m) => ({
+        moves: byDate[d].map(moverEn).map((m) => ({
           category: m.category,
-          category_en: catEn(m.category),
           item: m.item,
-          item_en: itemEn(m.item),
           pct_vs_base: m.pct,
           promo: m.promo_tag,
         })),

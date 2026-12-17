@@ -1,5 +1,5 @@
 {
-  "note_ja": "日本の食品インフレに関する週次の整理。数字ごとに verification を付ける：primary_checked は一次資料で照合済み、press_only は報道の数字のまま（一次資料は未照合）。記事の本文は載せず、数字と出典リンクだけ。JIN は東京の中堅スーパー 1 店舗の店頭観測で、公式 CPI ではない。予測は含まない。",
+  "note": "Weekly brief on food inflation in Japan. Each figure carries verification: primary_checked means it was checked against the primary source; press_only means it is a figure as reported in the press and was not checked against the primary source. No article text is included, only figures and source links. JIN is a store-front observation of a single mid-tier supermarket in Tokyo and is not the official CPI. No forecasts.",
   "item_ids": ["bankruptcy", "household", "cgpi", "rice", "vegetables", "tankan", "consumption-tax", "jin-relation", "calendar"],
   "briefs": [
     {
@@ -8,137 +8,149 @@
       "prepared_at": "2026-12-14",
       "items": {
         "bankruptcy": {
-          "title": "帝国データバンク「物価高倒産」の動向（2026年1-11月）",
+          "title": "Teikoku Databank: bankruptcies caused by rising prices (January–November 2026)",
           "released_on": "2026-12-08",
-          "publisher": "帝国データバンク",
+          "publisher": "Teikoku Databank",
           "source_kind": "private",
           "figures": [
-            { "label": "物価高倒産 2026年1-11月", "value": 1092, "unit": "件", "note": "2025年通年 949件を 143件・15.1％上回る。2018年の集計開始以来、初めて年間1,000件超", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "業種別 小売業", "value": 244, "unit": "件", "note": "前年通年 216件を上回り過去最多", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "うち 飲食料品小売", "value": 72, "unit": "件", "note": "前年通年 60件を上回り過去最多", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "うち 飲食店", "value": 129, "unit": "件", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "要因別 原材料（重複含む）", "value": 528, "unit": "件", "note": "構成比 48.4％", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "要因別 人件費", "value": 284, "unit": "件", "note": "構成比 26.0％", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "要因別 エネルギー", "value": 199, "unit": "件", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "要因別 包装・資材", "value": 197, "unit": "件", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
-            { "label": "企業の価格転嫁率（同社 2026年7月調査）", "value": 39.9, "unit": "%", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" }
+            { "label": "Bankruptcies caused by rising prices, January–November 2026", "value": 1092, "unit": "cases", "note": "143 cases (15.1%) above the full-year 2025 total of 949. The first year above 1,000 cases since records began in 2018", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "By industry: retail", "value": 244, "unit": "cases", "note": "Record high, above the full-year 2025 total of 216", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "Of which: food and beverage retail", "value": 72, "unit": "cases", "note": "Record high, above the full-year 2025 total of 60", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "Of which: restaurants", "value": 129, "unit": "cases", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "By cause (overlapping): raw materials", "value": 528, "unit": "cases", "note": "48.4% of the total", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "By cause: labor costs", "value": 284, "unit": "cases", "note": "26.0% of the total", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "By cause: energy", "value": 199, "unit": "cases", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "By cause: packaging and materials", "value": 197, "unit": "cases", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" },
+            { "label": "Share of cost increases passed on to prices (Teikoku Databank survey, July 2026)", "value": 39.9, "unit": "%", "source_url": "https://prtimes.jp/main/html/rd/p/000001516.000043465.html", "verification": "primary_checked" }
           ]
         },
         "household": {
-          "title": "家計調査（二人以上の世帯、2026年10月分）",
+          "title": "Family Income and Expenditure Survey (two-or-more-person households, October 2026)",
           "released_on": "2026-12-08",
-          "publisher": "総務省統計局",
+          "publisher": "Statistics Bureau of Japan (Ministry of Internal Affairs and Communications)",
           "source_kind": "official",
           "figures": [
-            { "label": "消費支出 前年同月比（実質）", "value": -1.4, "unit": "%", "note": "11か月連続の減少", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
-            { "label": "勤労者世帯の実収入 前年同月比（実質）", "value": -3.8, "unit": "%", "note": "2か月ぶりの減少", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
-            { "label": "家計消費状況調査 ネットショッピング支出額 前年同月比（名目）", "value": -1.4, "unit": "%", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
-            { "label": "家計消費状況調査 ネットショッピング利用世帯の割合", "value": 55.5, "unit": "%", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
-            { "label": "消費支出 季節調整済み前月比（実質）", "value": 1.9, "unit": "%", "note": "ロイター配信（ニューズウィーク日本版掲載）", "source_url": "https://www.newsweekjapan.jp/articles/-/342515", "verification": "press_only" },
-            { "label": "1世帯あたりの消費支出", "value": 310784, "unit": "円", "note": "名目 1.3％増。ロイター配信（ニューズウィーク日本版掲載）", "source_url": "https://www.newsweekjapan.jp/articles/-/342515", "verification": "press_only" }
+            { "label": "Consumption expenditures, year-on-year (real)", "value": -1.4, "unit": "%", "note": "Down for the 11th consecutive month", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
+            { "label": "Real income of workers' households, year-on-year (real)", "value": -3.8, "unit": "%", "note": "First decline in two months", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
+            { "label": "Survey of Household Economy: online shopping expenditure, year-on-year (nominal)", "value": -1.4, "unit": "%", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
+            { "label": "Survey of Household Economy: share of households using online shopping", "value": 55.5, "unit": "%", "source_url": "https://www.stat.go.jp/info/mail/pdf/20261208_no1923.pdf", "verification": "primary_checked" },
+            { "label": "Consumption expenditures, seasonally adjusted month-on-month (real)", "value": 1.9, "unit": "%", "note": "Reuters, as carried by Newsweek Japan", "source_url": "https://www.newsweekjapan.jp/articles/-/342515", "verification": "press_only" },
+            { "label": "Consumption expenditures per household", "value": 310784, "unit": "yen", "note": "Up 1.3% in nominal terms. Reuters, as carried by Newsweek Japan", "source_url": "https://www.newsweekjapan.jp/articles/-/342515", "verification": "press_only" }
           ]
         },
         "cgpi": {
-          "title": "企業物価指数（2026年11月速報）",
+          "title": "Corporate Goods Price Index (preliminary figures for November 2026)",
           "released_on": "2026-12-10",
-          "publisher": "日本銀行",
+          "publisher": "Bank of Japan",
           "source_kind": "official",
           "figures": [
-            { "label": "国内企業物価指数", "value": 138.0, "unit": "2020年平均=100", "mom_pct": 0.6, "yoy_pct": 7.7, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
-            { "label": "輸入物価指数（円ベース）", "value": null, "unit": "2020年平均=100", "mom_pct": 2.7, "yoy_pct": 28.0, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
-            { "label": "類別 飲食料品", "value": 132.0, "unit": "2020年平均=100", "mom_pct": 0.2, "yoy_pct": 5.1, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
-            { "label": "類別 農林水産物", "value": null, "unit": "", "yoy_pct": -21.9, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
-            { "label": "農林水産物の下落の要因", "value": null, "unit": "", "note": "共同通信配信はコメ価格の下落としている", "source_url": "https://kumanichi.com/articles/2067077", "verification": "press_only" }
+            { "label": "Producer Price Index", "value": 138.0, "unit": "2020 average = 100", "mom_pct": 0.6, "yoy_pct": 7.7, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
+            { "label": "Import Price Index (yen basis)", "value": null, "unit": "2020 average = 100", "mom_pct": 2.7, "yoy_pct": 28.0, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
+            { "label": "Producer Price Index: beverages and foods", "value": 132.0, "unit": "2020 average = 100", "mom_pct": 0.2, "yoy_pct": 5.1, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
+            { "label": "Producer Price Index: agriculture, forestry and fishery products", "value": null, "unit": "", "yoy_pct": -21.9, "source_url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf", "verification": "primary_checked" },
+            { "label": "Cause of the decline in agriculture, forestry and fishery products", "value": null, "unit": "", "note": "Kyodo News attributes it to the fall in rice prices", "source_url": "https://kumanichi.com/articles/2067077", "verification": "press_only" }
           ]
         },
         "rice": {
-          "title": "スーパーのコメ5キロ平均価格・コメ価格見通し指数",
+          "title": "Average price of rice (5 kg) at supermarkets, and the rice price outlook index",
           "released_on": "2026-12-11",
-          "publisher": "農林水産省・米穀安定供給確保支援機構（いずれも報道で確認）",
+          "publisher": "Ministry of Agriculture, Forestry and Fisheries; Rice Stable Supply Support Organization (both confirmed through press reports)",
           "source_kind": "press",
           "figures": [
-            { "label": "スーパーのコメ5キロ平均価格（11月30日〜12月6日、全国約千店舗）", "value": 2704, "unit": "円", "note": "前週比 36円安、3週連続の値下がり。12月11日公表。共同通信配信", "source_url": "https://www.sanin-chuo.co.jp/articles/-/1132984", "verification": "press_only" },
-            { "label": "同 前年同期比", "value": -1617, "unit": "円", "source_url": "https://www.beloud.com/news/151889179", "verification": "press_only" },
-            { "label": "前週分（11月23日〜29日、12月4日公表）", "value": 2740, "unit": "円", "note": "前週比 3円安", "source_url": "https://dxmagazine.jp/news/2667ko145-3/", "verification": "press_only" },
-            { "label": "前週分 銘柄米", "value": 2778, "unit": "円", "source_url": "https://dxmagazine.jp/news/2667ko145-3/", "verification": "press_only" },
-            { "label": "前週分 ブレンド米等", "value": 2571, "unit": "円", "source_url": "https://dxmagazine.jp/news/2667ko145-3/", "verification": "press_only" },
-            { "label": "コメ価格見通し指数（向こう3か月、11月分）", "value": 46, "unit": "", "note": "前月比 1ポイント減。節目の50を14か月連続で下回る。12月7日発表。共同通信配信", "source_url": "https://www.kanaloco.jp/news/economy/article-1326672.html", "verification": "press_only" }
+            { "label": "Average price of rice at supermarkets (November 30 – December 6, about 1,000 stores nationwide)", "value": 2704, "unit": "yen per 5 kg", "note": "Down 36 yen from the previous week, the third straight weekly decline. Released December 11. Kyodo News", "source_url": "https://www.sanin-chuo.co.jp/articles/-/1132984", "verification": "press_only" },
+            { "label": "Same, change from the same period a year earlier", "value": -1617, "unit": "yen per 5 kg", "source_url": "https://www.beloud.com/news/151889179", "verification": "press_only" },
+            { "label": "Previous week (November 23–29, released December 4)", "value": 2740, "unit": "yen per 5 kg", "note": "Down 3 yen from the week before", "source_url": "https://dxmagazine.jp/news/2667ko145-3/", "verification": "press_only" },
+            { "label": "Previous week: branded rice", "value": 2778, "unit": "yen per 5 kg", "source_url": "https://dxmagazine.jp/news/2667ko145-3/", "verification": "press_only" },
+            { "label": "Previous week: blended rice and others", "value": 2571, "unit": "yen per 5 kg", "source_url": "https://dxmagazine.jp/news/2667ko145-3/", "verification": "press_only" },
+            { "label": "Rice price outlook index (next three months, November)", "value": 46, "unit": "index", "note": "Down 1 point from the previous month; below the threshold of 50 for the 14th consecutive month. Released December 7. Kyodo News", "source_url": "https://www.kanaloco.jp/news/economy/article-1326672.html", "verification": "press_only" }
           ],
-          "notes": ["12月11日公表分は農水省の一次資料（PDF）を取得できておらず、報道配信で確認した数字。", "見通し指数は同機構の一次資料が未確認。"]
+          "notes": [
+            "The December 11 release was confirmed through press reports; the primary source (Ministry of Agriculture, Forestry and Fisheries PDF) could not be retrieved.",
+            "The primary source of the outlook index has not been checked."
+          ]
         },
         "vegetables": {
-          "title": "農林水産省 食品価格動向調査（野菜）11月30日の週",
+          "title": "Ministry of Agriculture, Forestry and Fisheries food price trend survey (vegetables), week of November 30",
           "released_on": "2026-12-08",
-          "publisher": "農林水産省",
+          "publisher": "Ministry of Agriculture, Forestry and Fisheries",
           "source_kind": "official",
-          "method_note": "全国470店舗（各都道府県10店舗）の訪問調査。特売価格等を含まない税込価格の単純平均。平年比は過去5か年（令和3〜7年度）の平均との比較。",
+          "method_note": "In-store survey of 470 stores nationwide (10 per prefecture). Simple average of tax-inclusive prices excluding promotional prices. The comparison with normal years is against the average of the past five fiscal years (FY2021–FY2025).",
           "figures": [
-            { "label": "キャベツ", "value": 213, "unit": "円/kg", "wow_ratio_pct": 100, "vs_normal_pct": 94, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
-            { "label": "ねぎ", "value": 818, "unit": "円/kg", "wow_ratio_pct": 101, "vs_normal_pct": 99, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
-            { "label": "レタス", "value": 617, "unit": "円/kg", "wow_ratio_pct": 99, "vs_normal_pct": 116, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
-            { "label": "たまねぎ", "value": 290, "unit": "円/kg", "wow_ratio_pct": 99, "vs_normal_pct": 84, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
-            { "label": "トマト", "value": 1006, "unit": "円/kg", "wow_ratio_pct": 99, "vs_normal_pct": 95, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
-            { "label": "にんじん", "value": 488, "unit": "円/kg", "wow_ratio_pct": 100, "vs_normal_pct": 104, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
-            { "label": "はくさい", "value": 277, "unit": "円/kg", "wow_ratio_pct": 96, "vs_normal_pct": 121, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
-            { "label": "だいこん", "value": 224, "unit": "円/kg", "wow_ratio_pct": 101, "vs_normal_pct": 112, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" }
+            { "label": "Cabbage", "value": 213, "unit": "yen/kg", "wow_ratio_pct": 100, "vs_normal_pct": 94, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
+            { "label": "Welsh onion", "value": 818, "unit": "yen/kg", "wow_ratio_pct": 101, "vs_normal_pct": 99, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
+            { "label": "Lettuce", "value": 617, "unit": "yen/kg", "wow_ratio_pct": 99, "vs_normal_pct": 116, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
+            { "label": "Onion", "value": 290, "unit": "yen/kg", "wow_ratio_pct": 99, "vs_normal_pct": 84, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
+            { "label": "Tomato", "value": 1006, "unit": "yen/kg", "wow_ratio_pct": 99, "vs_normal_pct": 95, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
+            { "label": "Carrot", "value": 488, "unit": "yen/kg", "wow_ratio_pct": 100, "vs_normal_pct": 104, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
+            { "label": "Chinese cabbage", "value": 277, "unit": "yen/kg", "wow_ratio_pct": 96, "vs_normal_pct": 121, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" },
+            { "label": "Japanese radish (daikon)", "value": 224, "unit": "yen/kg", "wow_ratio_pct": 101, "vs_normal_pct": 112, "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/attach/pdf/h22index-229.pdf", "verification": "primary_checked" }
           ]
         },
         "tankan": {
-          "title": "日銀短観（2026年12月調査）",
+          "title": "Tankan (Short-term Economic Survey of Enterprises in Japan), December 2026",
           "released_on": "2026-12-14",
-          "publisher": "日本銀行（日本経済新聞で確認）",
+          "publisher": "Bank of Japan (confirmed through Nikkei)",
           "source_kind": "press",
           "figures": [
-            { "label": "業況判断DI 大企業製造業", "value": 27, "unit": "", "note": "前回比 3ポイント改善、7四半期連続改善、1991年5月以来の水準", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" },
-            { "label": "業況判断DI 大企業非製造業", "value": 36, "unit": "", "note": "前回比 1ポイント改善", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" },
-            { "label": "先行き 大企業製造業", "value": 23, "unit": "", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" },
-            { "label": "先行き 大企業非製造業", "value": 31, "unit": "", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" }
+            { "label": "Business conditions DI: large manufacturers", "value": 27, "unit": "% points", "note": "Up 3 points from the previous survey; seventh consecutive quarterly improvement; the highest level since May 1991", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" },
+            { "label": "Business conditions DI: large non-manufacturers", "value": 36, "unit": "% points", "note": "Up 1 point from the previous survey", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" },
+            { "label": "Forecast: large manufacturers", "value": 23, "unit": "% points", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" },
+            { "label": "Forecast: large non-manufacturers", "value": 31, "unit": "% points", "source_url": "https://www.nikkei.com/article/DGXZQOUB093GP0Z01C26A2000000/", "verification": "press_only" }
           ],
-          "notes": ["回答期間は11月10日〜12月11日。", "小売業の業況判断DI・販売価格判断DI・企業の物価見通しは、日銀の公表PDFを取得できず未確認。"]
+          "notes": [
+            "Responses were collected from November 10 to December 11.",
+            "The retail business conditions DI, the output price DI and firms' inflation outlook have not been checked, as the Bank of Japan's release PDF could not be retrieved."
+          ]
         },
         "consumption-tax": {
-          "title": "飲食料品の消費税率引き下げ法案",
+          "title": "Bill to cut the consumption tax rate on food",
           "released_on": "2026-12-11",
-          "publisher": "日本経済新聞・共同通信ほか",
+          "publisher": "Nikkei, Kyodo News and others",
           "source_kind": "press",
           "figures": [
-            { "label": "引き下げ後の食料品の税率（2027年4月から2年間）", "value": 1, "unit": "%", "note": "現行 8％", "source_url": "https://www.nikkei.com/article/DGXZQOUA092F50Z01C26A2000000/", "verification": "press_only" },
-            { "label": "参院特別委員会の採決（12月11日） 賛成", "value": 19, "unit": "票", "note": "否決", "source_url": "https://news.yahoo.co.jp/expert/articles/2099da1047527cbdee29915f54de4f118f879cf6", "verification": "press_only" },
-            { "label": "参院特別委員会の採決（12月11日） 反対", "value": 20, "unit": "票", "source_url": "https://news.yahoo.co.jp/expert/articles/2099da1047527cbdee29915f54de4f118f879cf6", "verification": "press_only" },
-            { "label": "会期延長", "value": "2026-12-23", "unit": "日付", "note": "本会議で否決された場合でも衆院の再可決で成立する公算が大きい（共同通信配信）", "source_url": "https://www.okinawatimes.co.jp/articles/-/1986588", "verification": "press_only" },
-            { "label": "酒類の税率", "value": 10, "unit": "%", "note": "酒類は引き下げの対象外", "source_url": "https://biz.moneyforward.com/accounting/basic/93437/", "verification": "press_only" }
+            { "label": "Consumption tax rate on food after the cut (for two years from April 2027)", "value": 1, "unit": "%", "note": "Currently 8%", "source_url": "https://www.nikkei.com/article/DGXZQOUA092F50Z01C26A2000000/", "verification": "press_only" },
+            { "label": "House of Councillors special committee vote (December 11): in favor", "value": 19, "unit": "votes", "note": "Rejected", "source_url": "https://news.yahoo.co.jp/expert/articles/2099da1047527cbdee29915f54de4f118f879cf6", "verification": "press_only" },
+            { "label": "House of Councillors special committee vote (December 11): against", "value": 20, "unit": "votes", "source_url": "https://news.yahoo.co.jp/expert/articles/2099da1047527cbdee29915f54de4f118f879cf6", "verification": "press_only" },
+            { "label": "Extended end of the Diet session", "value": "2026-12-23", "unit": "date", "note": "Even if rejected in the plenary session, the bill is likely to pass on a second vote in the House of Representatives (Kyodo News)", "source_url": "https://www.okinawatimes.co.jp/articles/-/1986588", "verification": "press_only" },
+            { "label": "Consumption tax rate on alcoholic beverages", "value": 10, "unit": "%", "note": "Alcoholic beverages are excluded from the cut", "source_url": "https://biz.moneyforward.com/accounting/basic/93437/", "verification": "press_only" }
           ],
-          "notes": ["参院は12月14日午後の本会議で採決予定。可決されれば、委員会で否決された政府提出法案の「逆転可決」は1979年以来47年ぶり（日本経済新聞）。", "12月14日午前の作成時点で採決結果は出ていない。", "店頭価格への反映や価格競争に関する新しい調査・報道は、この週は見つからなかった。"]
+          "notes": [
+            "The House of Councillors was scheduled to vote in the plenary session on the afternoon of December 14. If passed, it would be the first time since 1979, 47 years, that a government bill rejected in committee was passed in the plenary session (Nikkei).",
+            "As of the morning of December 14, when this brief was prepared, the result of the vote was not yet known.",
+            "No new surveys or reports on how the cut would be reflected in store prices or on price competition were found this week."
+          ]
         },
         "jin-relation": {
-          "title": "JINとの関係",
+          "title": "How this week's releases relate to JIN",
           "released_on": "2026-12-14",
           "publisher": "Japan Inflation Nowcall (JIN)",
           "source_kind": "jin",
-          "caveat": "JINの最新観測は2026年10月19日（特売除く108.51、特売込み109.66、基準日2026-06-04＝100）。それ以降の観測はないため、時点がずれた比較になる。",
+          "caveat": "JIN's latest observation is October 19, 2026 (excluding promotions 108.51, including promotions 109.66; base date 2026-06-04 = 100). There have been no observations since, so the comparisons below are at different points in time.",
           "points": [
-            { "topic": "全体の方向", "text": "JINは基準日比で上昇（特売除く＋8.51）。企業物価指数の「飲食料品」は11月に前月比＋0.2％、前年比＋5.1％で上昇。いずれも上昇方向だが、JINは店頭価格・6月基準、企業物価指数は企業間取引価格・前年同月比で、対象段階と比較期間が異なる。", "related_items": ["cgpi"] },
-            { "topic": "穀類（米）", "text": "JINで10月19日に基準日から値が動いた米は、つや姫5kgの1品だけで−41％（残りの米5品は基準日と同じ値か、その日に観測できなかった）。同じ穀類ではパンが動いており、ロイヤルブレッド＋6％、超熟＋3％、ネオバターロール−22％。農水省公表のスーパー平均価格（報道ベース）は12月11日公表分で3週連続の下落、前年同期比1,617円安。企業物価指数の農林水産物も前年比−21.9％で、コメ下落が要因とされる。", "related_items": ["rice", "cgpi"] },
-            { "topic": "野菜・海藻", "text": "JINの10月19日観測では、キャベツ＋172％、はくさい＋75％、レタス＋67％（いずれも基準日比）。農水省の11月30日の週の全国平均では、キャベツは平年比94％と平年を下回り、はくさい121％、レタス116％、だいこん112％は平年を上回る。JINの12月時点の観測がないため、同じ時点での方向の比較はできない。", "related_items": ["vegetables"] },
-            { "topic": "魚介・酒類・飲料", "text": "JINの10月19日観測では、特売除く系列で酒類・飲料・魚介類が未観測（未観測ウエイト30％）、特売込み系列で酒類・魚介類が未観測（同20％）。この週、この3カテゴリに直接関係する一次資料の新しい公表は見つからなかった。", "related_items": [] },
-            { "topic": "酒類と消費税", "text": "法案では酒類は税率引き下げの対象外（10％のまま）とされている。JINの10カテゴリのうち酒類はこれに当たる。", "related_items": ["consumption-tax"] },
-            { "topic": "小売業の経営", "text": "帝国データバンクの集計で「飲食料品小売」の物価高倒産は1-11月で72件と過去最多。", "related_items": ["bankruptcy"] }
+            { "topic": "Overall direction", "text": "JIN is up from the base date (excluding promotions +8.51). The Producer Price Index for beverages and foods rose 0.2% month-on-month and 5.1% year-on-year in November. Both point upward, but JIN measures store prices against a June base, while the Corporate Goods Price Index measures prices between businesses year-on-year, so the stage and the comparison period differ.", "related_items": ["cgpi"] },
+            { "topic": "Cereals (rice)", "text": "The only rice item at JIN whose price moved from the base date on October 19 was Yamagata Tsuyahime rice, 5kg, at -41% (the other five rice items were at the base-date price or were not observed that day). Bread moved within cereals: Yamazaki Royal Bread +6%, Pasco Chojuku bread +3%, Fujipan Neo butter rolls -22%. The average supermarket rice price reported by the Ministry of Agriculture, Forestry and Fisheries (via the press) fell for the third straight week in the December 11 release, 1,617 yen lower than a year earlier. The Producer Price Index for agriculture, forestry and fishery products was also down 21.9% year-on-year, attributed to the fall in rice prices.", "related_items": ["rice", "cgpi"] },
+            { "topic": "Vegetables & seaweed", "text": "In JIN's October 19 observation, cabbage was +172%, Chinese cabbage +75% and lettuce +67% (all vs the base date). In the Ministry of Agriculture, Forestry and Fisheries national average for the week of November 30, cabbage was below normal years at 94%, while Chinese cabbage (121%), lettuce (116%) and Japanese radish (112%) were above. JIN has no December observation, so the direction cannot be compared at the same point in time.", "related_items": ["vegetables"] },
+            { "topic": "Fish & seafood, alcoholic and non-alcoholic beverages", "text": "In JIN's October 19 observation, Alcoholic beverages, Non-alcoholic beverages and Fish & seafood were not observed in the series excluding promotions (30% of the weight not observed), and Alcoholic beverages and Fish & seafood were not observed in the series including promotions (20%). No new primary releases directly related to these three categories were found this week.", "related_items": [] },
+            { "topic": "Alcoholic beverages and the consumption tax", "text": "Under the bill, alcoholic beverages are excluded from the cut (staying at 10%). Of JIN's 10 categories, this applies to Alcoholic beverages.", "related_items": ["consumption-tax"] },
+            { "topic": "Retail business conditions", "text": "In Teikoku Databank's count, bankruptcies caused by rising prices in food and beverage retail reached a record 72 in January–November.", "related_items": ["bankruptcy"] }
           ]
         },
         "calendar": {
-          "title": "来週以降の公表予定（公式カレンダーで確認したもの）",
+          "title": "Upcoming releases (confirmed on official calendars)",
           "released_on": "2026-12-14",
-          "publisher": "e-Stat 公表予定・農林水産省",
+          "publisher": "e-Stat release calendar; Ministry of Agriculture, Forestry and Fisheries",
           "source_kind": "official",
           "events": [
-            { "date": "2026-12-15", "time_jst": null, "title": "農林水産省 食品価格動向調査（野菜）12月7日の週の結果", "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/h22index.html" },
-            { "date": "2026-12-18", "time_jst": "08:30", "title": "消費者物価指数 全国 2026年11月分", "source_url": "https://www.e-stat.go.jp/release-calendar/statistics/00200573" },
-            { "date": "2026-12-25", "time_jst": "08:30", "title": "消費者物価指数 東京都区部 2026年12月分（中旬速報値）・2026年平均", "source_url": "https://www.e-stat.go.jp/release-calendar/statistics/00200573" },
-            { "date": "2027-01-06", "time_jst": "14:00", "title": "内閣府 消費動向調査 2026年12月調査", "source_url": "https://www.e-stat.go.jp/release-calendar/detail/00100405/202701061400" },
-            { "date": "2027-01-08", "time_jst": "08:30", "title": "家計調査（二人以上の世帯）2026年11月分、家計消費状況調査 11月分", "source_url": "https://www.e-stat.go.jp/release-calendar/detail/00200561/202701080830" },
-            { "date": "2027-01-22", "time_jst": "08:30", "title": "消費者物価指数 全国 2026年12月分・2026年平均", "source_url": "https://www.e-stat.go.jp/release-calendar/statistics/00200573" }
+            { "date": "2026-12-15", "time_jst": null, "title": "Ministry of Agriculture, Forestry and Fisheries food price trend survey (vegetables), week of December 7", "source_url": "https://www.maff.go.jp/j/zyukyu/anpo/kouri/k_yasai/h22index.html" },
+            { "date": "2026-12-18", "time_jst": "08:30", "title": "Consumer Price Index, Japan, November 2026", "source_url": "https://www.e-stat.go.jp/release-calendar/statistics/00200573" },
+            { "date": "2026-12-25", "time_jst": "08:30", "title": "Consumer Price Index, Ku-area of Tokyo, December 2026 (preliminary, mid-month) and 2026 average", "source_url": "https://www.e-stat.go.jp/release-calendar/statistics/00200573" },
+            { "date": "2027-01-06", "time_jst": "14:00", "title": "Cabinet Office Consumer Confidence Survey, December 2026", "source_url": "https://www.e-stat.go.jp/release-calendar/detail/00100405/202701061400" },
+            { "date": "2027-01-08", "time_jst": "08:30", "title": "Family Income and Expenditure Survey (two-or-more-person households), November 2026; Survey of Household Economy, November", "source_url": "https://www.e-stat.go.jp/release-calendar/detail/00200561/202701080830" },
+            { "date": "2027-01-22", "time_jst": "08:30", "title": "Consumer Price Index, Japan, December 2026 and 2026 average", "source_url": "https://www.e-stat.go.jp/release-calendar/statistics/00200573" }
           ],
-          "notes": ["スーパーマーケット販売統計（3団体）の11月実績、企業物価指数12月速報の公表日は、公式カレンダーで確認できなかったため載せていない。"]
+          "notes": [
+            "The release dates of the supermarket sales statistics (three associations) for November and of the December preliminary Corporate Goods Price Index could not be confirmed on official calendars and are not listed."
+          ]
         }
       }
     }

@@ -1,6 +1,6 @@
 {
   "country": "jp",
-  "source": "総務省 消費者物価指数",
+  "source": "Statistics Bureau of Japan (Ministry of Internal Affairs and Communications), Consumer Price Index",
   "source_url": "https://www.stat.go.jp/data/cpi/",
   "as_of": "2026-10",
   "released_at": "2026-11-20T00:00:00+09:00",

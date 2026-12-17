@@ -12,6 +12,7 @@
 
 項目 ID（週をまたいで同じ名前）：`bankruptcy` `household` `cgpi` `rice` `vegetables` `tankan` `consumption-tax` `jin-relation` `calendar`。
 その週に無い項目は一覧に出さず、URL は 404。中身は `src/data/weekly_brief.json` に週ごとに足す。記事の本文は入れない。
+中身は英語だけにする（週次リサーチの日本語の .md は、英語に訳して入れる）。
 
 ## 402 の形（series・movers・brief・brief/{item} 共通）
 

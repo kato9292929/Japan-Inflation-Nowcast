@@ -28,7 +28,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ country
     if (!handler) {
       handler = withSolanaOnlyPaywall(() => serveCountry(country), {
         price: INFLATION_PRICE,
-        description: "公的CPIの最新保存値。日本はJIN店頭観測を併記。",
+        description: "Latest stored official CPI. For Japan, the JIN store-front observation index is attached.",
         resourcePath: `/api/inflation/${country}`,
       });
       paidHandlers.set(country, handler);

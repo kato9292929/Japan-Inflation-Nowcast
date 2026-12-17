@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 import httpx
 
 SOURCES = {
-    "jp": ("総務省 消費者物価指数", "https://www.stat.go.jp/data/cpi/"),
+    "jp": ("Statistics Bureau of Japan (Ministry of Internal Affairs and Communications), Consumer Price Index", "https://www.stat.go.jp/data/cpi/"),
     "kr": ("KOSTAT / KOSIS", "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1J22003"),
     "sg": ("SingStat", "https://tablebuilder.singstat.gov.sg/table/TS/M213751"),
 }

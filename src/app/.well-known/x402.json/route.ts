@@ -18,7 +18,7 @@ export const GET = async (req: Request) => {
   return NextResponse.json(
     {
       source: "japan-inflation-nowcast",
-      note: "公的CPIとJIN店頭観測。店頭観測は非公的指数。予測は含まない。",
+      note: "Official CPI and the JIN store-front observation index. The store index is not an official index. No forecasts.",
       // Lightning（L402）の説明は、L402 を今出せるときだけ載せる（今は Solana USDC だけで運用）。
       x402:
         "native withX402 (v2). Payment challenge is served on each endpoint (402 with PAYMENT-REQUIRED header)." +
