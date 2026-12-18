@@ -2,17 +2,17 @@
   "country": "jp",
   "source": "Statistics Bureau of Japan (Ministry of Internal Affairs and Communications), Consumer Price Index",
   "source_url": "https://www.stat.go.jp/data/cpi/",
-  "as_of": "2026-10",
-  "released_at": "2026-11-20T00:00:00+09:00",
-  "fetched_at": "2026-12-17T06:39:29.684245+00:00",
+  "as_of": "2026-11",
+  "released_at": "2026-12-18T00:00:00+09:00",
+  "fetched_at": "2026-12-18T05:56:10.563365+00:00",
   "frequency": "monthly",
-  "cpi_yoy": 2.3,
+  "cpi_yoy": 2.5,
   "cpi_index": {
-    "value": 103.1,
+    "value": 103.6,
     "base_year": 2025,
     "base_value": 100
   },
-  "food_yoy": 2.7,
+  "food_yoy": 1.9,
   "units": {
     "cpi_yoy": "percent",
     "cpi_index": "index",
@@ -27,6 +27,6 @@
   "status": "ok",
   "stale": false,
   "stale_reasons": [],
-  "last_attempt_at": "2026-12-17T06:39:27.577782+00:00",
+  "last_attempt_at": "2026-12-18T05:55:59.587276+00:00",
   "last_error": null
 }
