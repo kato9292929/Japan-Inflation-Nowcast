@@ -1,6 +1,5 @@
 import styles from "./page.module.css";
 import Wire from "./Wire";
-import upstream from "@/data/upstream.json";
 import Navbar from "./landing/Navbar";
 import { LangProvider } from "./lang";
 import Hero from "./landing/Hero";
@@ -65,7 +64,7 @@ export default function Home() {
         <UseCases />
         {/* 既存の欄は普通のブロックの中に置く（flex の子に直接置くと、margin:auto の shell が中身の幅まで広がる） */}
         <div className="w-full">
-          <Wire items={upstream.items} ticker={upstream.ticker} payMethods={payMethodsLabel()}>
+          <Wire payMethods={payMethodsLabel()}>
             <footer className={styles.footer}>
               <span>x402 Inc. — Tokyo</span>
               <a href="https://note.com/x402inc">note.com/x402inc</a>

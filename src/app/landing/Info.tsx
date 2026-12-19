@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import { JIN_BRIEF_ITEM_PRICE, JIN_BRIEF_PRICE } from "@/lib/jin-prices";
-import YenCoins from "./YenCoins";
 
 export default function Info({
   weekOf,
@@ -39,7 +38,11 @@ export default function Info({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="relative lg:col-span-2 rounded-2xl overflow-hidden min-h-80">
-            <YenCoins />
+            <div
+              className="absolute inset-0"
+              aria-hidden="true"
+              style={{ background: "radial-gradient(120% 90% at 80% 20%, #ffffff 0%, #ece9f6 45%, #d9d3ee 100%)" }}
+            />
             <div className="relative z-10 p-7 min-h-80 flex flex-col justify-between">
               <h3 className="text-black text-2xl font-medium leading-snug" style={{ letterSpacing: "-0.02em" }}>
                 Week of {weekOf}

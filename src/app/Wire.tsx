@@ -1,106 +1,18 @@
-"use client";
-
 import type { ReactNode } from "react";
 import styles from "./page.module.css";
-import { useLang, type Lang } from "./lang";
 
-// upstream.json の item 形。_ja は optional（欠けても英語に落とす）。
-type Item = {
-  category: string;
-  headline: string;
-  headline_ja?: string;
-  summary: string;
-  summary_ja?: string;
-  date: string;
-};
-type Tick = { label: string; value: string };
-
-// _ja が無い / 空文字なら英語に落とす。データ欠けで空表示にしない。
-function pickText(item: Item, key: "headline" | "summary", lang: Lang): string {
-  const jaVal = key === "headline" ? item.headline_ja : item.summary_ja;
-  const enVal = key === "headline" ? item.headline : item.summary;
-  return (lang === "ja" ? jaVal ?? "" : "") || enVal || "";
-}
-
+// トップページの API 一覧と注記（週次の整理の 3 本）。マクロの記事の欄はやめた。
 export default function Wire({
-  items,
-  ticker,
   payMethods,
   children,
 }: {
-  items: Item[];
-  ticker: Tick[];
-  /** 今の設定で払える方法（例："Solana USDC・Base USDC・Lightning"）。ページ側で決める。 */
+  /** 今の設定で払える方法（例："Solana USDC"）。ページ側で決める。 */
   payMethods: string;
   children: ReactNode;
 }) {
-  // 言語はページ全体の LangProvider（ナビのトグル）から読む。
-  const lang = useLang();
-
-  const ja = lang === "ja";
-  const jaCls = ja ? ` ${styles.jaText}` : "";
-  const hero = items[0];
-  const left = items.slice(1, 4);
-  const right = items.slice(4);
-
   return (
     <div className={styles.shell}>
       <main id="top">
-        {/* 1. マクロ・ニュースのグリッド（WIRED 風）。見出し・本文のみ言語切替。 */}
-        <section id="macro" className={styles.macro}>
-          <span className={styles.tag}>Macro wire</span>
-          <h2 className={styles.sectionHead}>{ja ? "日本経済の今週" : "The macro picture"}</h2>
-          {/* 市況ティッカー */}
-          <div className={`${styles.ticker} mono`} aria-label="market snapshot">
-            {ticker.map((tk) => (
-              <span key={tk.label} className={styles.tick}>
-                <span className={styles.tickLabel}>{tk.label}</span>
-                <span className={styles.tickVal}>{tk.value}</span>
-              </span>
-            ))}
-          </div>
-          <div className={styles.grid}>
-          {/* 左レール */}
-          <div className={styles.colL}>
-            <span className={styles.colTag}>Today&apos;s picks</span>
-            {left.map((it) => (
-              <article key={it.headline} className={styles.railItem}>
-                <span className={styles.kicker}>{it.category}</span>
-                <h3 className={`${styles.railHead}${jaCls}`}>{pickText(it, "headline", lang)}</h3>
-                <p className={`${styles.railDek}${jaCls}`}>{pickText(it, "summary", lang)}</p>
-                <span className={`${styles.byline} mono`}>{it.date}</span>
-              </article>
-            ))}
-          </div>
-
-          {/* 中央リード + API/NOTES を記事として */}
-          <div className={styles.colC}>
-            <article className={styles.lead}>
-              <span className={`${styles.kicker} ${styles.kickerC}`}>{hero.category}</span>
-              <h1
-                className={`${styles.heroHead}${ja ? ` ${styles.heroHeadJa}${jaCls}` : ""}`}
-              >
-                {pickText(hero, "headline", lang)}
-              </h1>
-              <p className={`${styles.heroDek}${jaCls}`}>{pickText(hero, "summary", lang)}</p>
-              <span className={`${styles.byline} mono`}>MACRO WIRE · {hero.date}</span>
-            </article>
-
-          </div>
-
-          {/* 右レール */}
-          <div className={styles.colR}>
-            <span className={styles.colTag}>Markets</span>
-            {right.map((it) => (
-              <article key={it.headline} className={styles.railRItem}>
-                <span className={styles.kicker}>{it.category}</span>
-                <h3 className={`${styles.railRHead}${jaCls}`}>{pickText(it, "headline", lang)}</h3>
-              </article>
-            ))}
-          </div>
-          </div>
-        </section>
-
         {/* API と方法の注記 */}
         <section className={styles.apiSection}>
         <article id="api" className={styles.apiCard}>
