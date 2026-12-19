@@ -55,6 +55,12 @@ function x402Ext(price: string, l402Key: L402PriceKey) {
 const WEEK_PARAM = { name: "week", in: "query", required: false, schema: { type: "string", format: "date" } };
 const NOT_FOUND = { description: "No such week or item (no 402, not charged)." };
 
+const BAD_DATE = {
+  description:
+    'Malformed date (not a real YYYY-MM-DD) → {"error":"invalid_date"}, or from > to → {"error":"invalid_range"}. ' +
+    "Returned before any 402; a request carrying a payment is not settled.",
+};
+
 const PAYMENT_REQUIRED = {
   description:
     "Payment required (x402). The PAYMENT-REQUIRED header holds the payment requirements as base64-encoded JSON.",
@@ -247,7 +253,13 @@ export function openApiDocument(origin: string) {
                 },
               },
             },
+            "400": BAD_DATE,
             "402": PAYMENT_REQUIRED,
+            "404": {
+              description:
+                'No rows in the range → {"error":"no_data_in_range","available_from":…,"available_to":…}. ' +
+                "Returned before any 402; not charged.",
+            },
             "503": SERVICE_UNAVAILABLE,
           },
           "x-x402": x402Ext(JIN_SERIES_PRICE, "L402_PRICE_SATS_SERIES"),
@@ -267,7 +279,13 @@ export function openApiDocument(origin: string) {
               headers: PAID_OK_HEADERS,
               content: { "application/json": { schema: { type: "object" } } },
             },
+            "400": BAD_DATE,
             "402": PAYMENT_REQUIRED,
+            "404": {
+              description:
+                'No moves for the date → {"error":"no_movers_for_date","available_dates":[…]}. ' +
+                "Returned before any 402; not charged.",
+            },
             "503": SERVICE_UNAVAILABLE,
           },
           "x-x402": x402Ext(JIN_MOVERS_PRICE, "L402_PRICE_SATS_MOVERS"),
