@@ -43,7 +43,7 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "TT Norms Pro", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+  font-family: "TT Norms Pro", "Inter", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

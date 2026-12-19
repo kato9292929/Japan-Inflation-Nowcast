@@ -14,12 +14,12 @@ const SOURCES: MarqueeItem[] = [
 
 export default function Sources() {
   return (
-    <section className="bg-[#F5F5F5] px-6">
+    <section id="sources" className="bg-[#F5F5F5] px-6">
       <div className="max-w-[88rem] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 items-center">
         <p className="text-black/70 text-base leading-relaxed">
-          Compared with public statistics
+          Figures checked against
           <br />
-          and official releases.
+          official releases.
         </p>
         <div className="md:col-span-3 overflow-hidden">
           <Marquee items={SOURCES} track="backers-track" keyframes="backers-marquee" seconds={30} itemClass="mx-10 shrink-0 text-black/50 whitespace-nowrap" />

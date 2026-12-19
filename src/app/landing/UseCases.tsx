@@ -13,8 +13,8 @@ export default function UseCases() {
             Use modes
           </h2>
           <p className="text-black/60 text-base leading-relaxed max-w-sm">
-            JIN serves agents, researchers and builders who want a daily read on Japanese food prices before the
-            official CPI is released, with every figure tied to its source.
+            JIN serves agents, researchers and builders who want the week&apos;s inflation news in Japan as data, with
+            every figure tied to its source.
           </p>
         </div>
         <div className="relative rounded-3xl overflow-hidden min-h-[720px]">
@@ -24,8 +24,8 @@ export default function UseCases() {
               Agents
             </h3>
             <p className="text-black/70 text-base max-w-md mb-8">
-              Point an AI agent at jin.x402jp.com. It finds the API through poppy.json and OpenAPI, pays per call in
-              USDC, and gets figures together with their sources.
+              Point an AI agent at jin.x402jp.com. It finds the brief through poppy.json and OpenAPI, buys only the items
+              it needs in USDC, and gets figures together with their sources.
             </p>
             <a href="/openapi.json" className="group inline-flex items-center gap-3 text-black text-base font-medium no-underline">
               <span className="w-9 h-9 rounded-full bg-white/80 backdrop-blur flex items-center justify-center group-hover:bg-white transition-colors duration-200">

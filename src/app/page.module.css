@@ -1,559 +1,508 @@
+/* トップページの下半分（マクロ・観測記事・API・食品の観測・品目の推移・公的統計との比較）。
+   上半分（src/app/landing/、Tailwind）と同じデザイン：#F5F5F5 の地、白と #2B2644 の角丸カード、
+   字間を詰めた見出し（weight 500）、黒のピル。 */
+
 .shell {
-  max-width: 1180px;
+  /* 上の欄（px-6 + max-w-[88rem]）と左右の端をそろえる */
+  max-width: calc(88rem + 48px);
   margin: 0 auto;
-  padding: 0 28px 80px;
+  padding: 0 24px 96px;
 }
 
-/* マストヘッド */
-.masthead {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 0 14px;
-  border-bottom: 3px solid var(--rule);
-}
-.logo {
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-weight: 900;
-  font-size: 26px;
-  letter-spacing: 0.04em;
-  color: var(--bg);
-  background: var(--ink);
-  padding: 2px 10px;
-  text-decoration: none;
-}
-.wordmark {
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.nav {
-  margin-left: auto;
-  display: flex;
-  gap: 22px;
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.nav a {
-  text-decoration: none;
-  color: var(--ink);
-}
-.nav a:hover {
-  color: var(--gold-ink);
-}
-
-/* JP/EN トグル（.nav の直後・右端。margin-left:auto の .nav がまとめて右寄せ） */
-.langToggle {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-left: 22px;
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-}
-.langOn {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--ink);
-  border-bottom: 2px solid var(--gold);
-  font: inherit;
-  letter-spacing: inherit;
-}
-.langOff {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--faint);
-  font: inherit;
-  letter-spacing: inherit;
-}
-.langOff:hover {
-  color: var(--gold-ink);
-}
-.langSep {
-  color: var(--line);
-}
-
-/* 市況ティッカー */
-.ticker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 11.5px;
-}
-.tick {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-}
-.tickLabel {
-  letter-spacing: 0.08em;
-  color: var(--faint);
-}
-.tickVal {
-  font-weight: 500;
-  color: var(--gold-ink);
-}
-
-/* 黒タグ箱（WIRED の見出しラベル） */
-.tag {
-  display: inline-block;
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--bg);
-  background: var(--ink);
-  padding: 4px 9px;
-  margin: 0 0 16px;
-}
+/* --- 欄の見出し ------------------------------------------------------------------- */
+.tag,
 .tagGold {
-  background: var(--gold);
-  color: var(--ink);
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.6);
 }
-
-/* カテゴリ見出し（金） */
+.sectionHead,
+.jinHead,
+.trailsHead {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #000;
+}
 .kicker {
   display: block;
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-  margin: 0 0 7px;
-}
-
-/* ニュースグリッド */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1.15fr;
-  gap: 0;
-  margin: 26px 0 0;
-}
-.colL,
-.colC,
-.colR {
-  padding-top: 16px;
-  border-top: 3px solid var(--rule);
-}
-.colL {
-  padding-right: 28px;
-}
-.colC {
-  padding-left: 28px;
-  padding-right: 28px;
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-}
-.colR {
-  padding-left: 28px;
-}
-
-/* 見出し共通 = 太い圧縮グロテスク */
-.heroHead,
-.railHead,
-.railRHead {
-  font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  margin: 0;
-}
-
-/* 中央リード */
-.lead {
-  text-align: center;
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.5);
 }
 .kickerC {
-  letter-spacing: 0.22em;
+  color: rgba(0, 0, 0, 0.5);
 }
-/* 中央カラムの記事ブロック（API / NOTES）= 記事風・左寄せ */
-.cArticle {
-  margin: 30px 0 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  text-align: left;
-}
-.heroHead {
-  font-weight: 900;
-  font-size: clamp(34px, 4.6vw, 56px);
-  line-height: 0.98;
-}
-.heroDek {
-  margin: 18px auto 0;
-  max-width: 46ch;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--dim);
+.colTag {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f5f5f5;
+  font-size: 13px;
+  font-weight: 500;
+  color: #000;
 }
 .byline {
   display: inline-block;
   margin: 14px 0 0;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--faint);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(0, 0, 0, 0.45);
 }
 
-/* 左レール */
-.railItem {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
+/* --- マクロ ---------------------------------------------------------------------- */
+.macro {
+  padding-top: 96px;
 }
-.railItem:first-of-type {
-  padding-top: 0;
+.ticker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
 }
-.railItem:last-child {
-  border-bottom: none;
-}
-.railHead {
-  font-size: 22px;
-  line-height: 1.06;
-}
-.railDek {
-  margin: 8px 0 0;
-  font-family: "Fraunces", Georgia, serif;
+.tick {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
   font-size: 13px;
-  line-height: 1.5;
-  color: var(--dim);
 }
-
-/* 右レール（見出しのみ） */
+.tickLabel {
+  color: rgba(0, 0, 0, 0.5);
+}
+.tickVal {
+  font-weight: 500;
+  color: #000;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.colL,
+.colC,
+.colR {
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px;
+}
+.colC {
+  background: #2b2644;
+  color: #fff;
+}
+.lead {
+  text-align: left;
+}
+.colC .kicker {
+  color: rgba(255, 255, 255, 0.55);
+}
+.heroHead {
+  margin: 0;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.heroDek {
+  margin: 20px 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.7);
+  display: -webkit-box;
+  -webkit-line-clamp: 9;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.colC .byline {
+  color: rgba(255, 255, 255, 0.45);
+}
+.railItem,
 .railRItem {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
+.railItem:first-of-type,
 .railRItem:first-of-type {
   padding-top: 0;
 }
+.railItem:last-child,
 .railRItem:last-child {
   border-bottom: none;
+  padding-bottom: 0;
+}
+.railHead,
+.railRHead {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+.railHead {
+  font-size: 20px;
+  line-height: 1.2;
 }
 .railRHead {
-  font-size: 20px;
-  line-height: 1.08;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.railDek {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.6);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* 食品の観測記事（自動生成ブロック） */
+/* --- 観測記事（#2B2644 のカード） ---------------------------------------------------- */
 .brief {
-  margin: 48px 0 0;
-  padding-top: 18px;
-  border-top: 3px solid var(--rule);
+  margin: 16px 0 0;
+  padding: 48px;
+  border-radius: 24px;
+  background: #2b2644;
+  color: #fff;
+}
+.brief .tag,
+.brief .tagGold {
+  color: rgba(255, 255, 255, 0.55);
+}
+.brief .jinHead {
+  color: #fff;
+  font-size: clamp(30px, 3.4vw, 44px);
+  margin-bottom: 16px;
 }
 .briefDek {
-  margin: 14px 0 10px;
+  margin: 0;
   max-width: 72ch;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--dim);
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+}
+.brief .byline {
+  color: rgba(255, 255, 255, 0.45);
 }
 .moverList {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 26px;
+  gap: 8px;
 }
 .mover {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  font-size: 13px;
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 4px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  color: #fff;
+}
+.brief .up {
+  color: #ffb4b4;
+}
+.brief .down {
+  color: #a7e8c8;
 }
 
-/* 食品物価の観測（記事の下） */
-.jin {
-  margin: 48px 0 0;
-  padding-top: 18px;
-  border-top: 3px solid var(--rule);
-}
-.jinGrid {
+/* --- API と方法の注記 ----------------------------------------------------------------- */
+.apiSection {
   display: grid;
-  grid-template-columns: 1.3fr 2fr;
-  gap: 32px;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin: 16px 0 0;
   align-items: start;
 }
-.jinHead {
-  margin: 0;
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-weight: 900;
-  font-size: clamp(26px, 3.4vw, 38px);
-  line-height: 1.0;
-  letter-spacing: -0.01em;
+.apiCard,
+.notesCard {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px;
 }
-.jinMeta {
-  margin: 14px 0 0;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--dim);
+.apiCard .tag,
+.notesCard .tag {
+  margin-bottom: 20px;
 }
-.reads {
-  display: flex;
-  gap: 22px;
-}
-.read {
-  flex: 1;
-  padding: 20px 22px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-}
-.readLabel {
-  font-size: 12px;
-  color: var(--dim);
-}
-.readVal {
-  margin: 10px 0 6px;
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(40px, 6vw, 58px);
-  line-height: 1;
-  color: var(--ink);
-}
-.readDelta {
-  font-size: 12px;
-}
-.up { color: var(--red); }
-.down { color: var(--green); }
-.flat { color: var(--dim); }
-
-.spark {
-  margin: 26px 0 0;
-}
-.sparkSvg {
-  display: block;
-  width: 100%;
-  height: 70px;
-}
-.sparkAxis {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--faint);
-}
-
-/* endpoints（中央カラムで縦に積む） */
 .eps {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .epRow {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 .epRow:first-child {
   padding-top: 0;
 }
 .epTop {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 .epPath {
-  font-size: 13px;
-  color: var(--ink);
+  font-size: 14px;
+  color: #000;
 }
 .epDesc {
   display: block;
-  margin-top: 5px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--dim);
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(0, 0, 0, 0.6);
 }
 .badge {
   flex: none;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  color: var(--green);
-  border: 1px solid var(--green);
-  border-radius: 2px;
-  padding: 3px 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #2b2644;
+  color: #fff;
+  font-size: 12px;
   white-space: nowrap;
 }
 .badgeFree {
-  color: var(--gold-ink);
-  border-color: var(--gold-ink);
+  background: #f5f5f5;
+  color: #000;
 }
 .epNote {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.6);
+}
+.goldLink {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.notes {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.notes li {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+/* --- 食品の観測 ------------------------------------------------------------------ */
+.jin {
+  margin: 16px 0 0;
+  padding: 48px;
+  border-radius: 24px;
+  background: #fff;
+}
+.jinGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 32px;
+  align-items: start;
+}
+.jinIntro .jinHead {
+  font-size: clamp(30px, 3.4vw, 44px);
+  margin-bottom: 0;
+}
+.jinMeta {
   margin: 16px 0 0;
   font-size: 13px;
   line-height: 1.7;
-  color: var(--dim);
+  color: rgba(0, 0, 0, 0.55);
 }
-.goldLink {
-  color: var(--gold-ink);
+.reads {
+  display: flex;
+  gap: 16px;
 }
-
-/* 注記 */
-.notes {
-  margin: 0;
-  padding-left: 1.2em;
+.read {
+  flex: 1;
+  padding: 28px;
+  border-radius: 16px;
+  background: #f5f5f5;
 }
-.notes li {
-  margin: 0 0 9px;
-  font-family: "Fraunces", Georgia, serif;
+.readLabel {
   font-size: 14px;
-  line-height: 1.7;
-  color: var(--dim);
+  color: rgba(0, 0, 0, 0.6);
+}
+.readVal {
+  margin: 12px 0 8px;
+  font-size: clamp(44px, 5.4vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #000;
+}
+.readDelta {
+  font-size: 13px;
+}
+.up {
+  color: #c43d3d;
+}
+.down {
+  color: #1f8a5b;
+}
+.flat {
+  color: rgba(0, 0, 0, 0.45);
+}
+.spark {
+  margin: 32px 0 0;
+}
+.sparkSvg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+.sparkAxis {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
 }
 
-/* 品目別の推移（基準日比 %）。横に長いので表だけ横スクロールにする。 */
+/* --- 品目別の推移・公的統計との比較（表は横スクロール） --------------------------------- */
 .trails {
-  margin: 44px 0 0;
-  padding-top: 18px;
-  border-top: 3px solid var(--rule);
+  margin: 16px 0 0;
+  padding: 48px;
+  border-radius: 24px;
+  background: #fff;
 }
-.trailsHead {
-  margin: 14px 0 6px;
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  font-size: 20px;
-  line-height: 1.4;
-  color: var(--ink);
+.trails .trailsHead {
+  font-size: clamp(30px, 3.4vw, 44px);
+  margin: 0 0 12px;
 }
 .trailsScroll {
-  margin: 16px 0 18px;
+  margin: 24px 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 .trailsTable {
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .trailsTable th,
 .trailsTable td {
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   text-align: right;
   font-weight: normal;
 }
 .trailsTable thead th {
-  color: var(--faint);
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid var(--rule);
+  color: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
 }
 .trailsTable .trailsItem {
   position: sticky;
   left: 0;
   z-index: 1;
   text-align: left;
-  color: var(--ink);
-  background: var(--bg);
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  color: #000;
+  background: #fff;
+  font-family: "TT Norms Pro", "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
 }
 .trailsCat th {
-  padding-top: 14px;
+  padding-top: 18px;
   text-align: left;
-  color: var(--gold-ink);
-  font-weight: bold;
-  letter-spacing: 0.06em;
-  background: var(--bg);
+  color: #2b2644;
+  font-weight: 600;
+  background: #fff;
 }
-/* 分類名の行は表と同じ幅なので、文字だけを左端に固定して横スクロールでも見えるようにする。 */
 .trailsCatLabel {
   position: sticky;
-  left: 8px;
+  left: 10px;
 }
-
-/* 公的統計との併載。表は品目別の推移と同じ見た目を使う。 */
 .pubSub {
-  margin: 28px 0 4px;
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  font-size: 15px;
-  color: var(--ink);
+  margin: 32px 0 4px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #000;
 }
 .pubPromo {
-  color: var(--faint);
-  font-size: 10px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 11px;
 }
 .pubQuiet {
   text-align: left !important;
-  color: var(--faint);
-  font-size: 11px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+}
+.trails .notes li {
+  font-size: 14px;
 }
 
-/* footer */
+/* --- footer ---------------------------------------------------------------------- */
 .footer {
-  margin: 52px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin: 48px 0 0;
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--faint);
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.5);
 }
 .footer a {
   text-decoration: none;
 }
+.footer a:hover {
+  color: #000;
+}
 
-@media (max-width: 900px) {
+/* --- 狭い画面 --------------------------------------------------------------------- */
+@media (max-width: 1000px) {
   .grid {
     grid-template-columns: 1fr;
   }
   .colC {
     order: -1;
-    border: none;
-    padding: 16px 0 0;
-    text-align: left;
   }
-  .heroDek {
-    margin-left: 0;
-  }
-  .colL {
-    padding-right: 0;
-    margin-top: 28px;
-  }
-  .colR {
-    padding-left: 0;
-    margin-top: 28px;
+  .apiSection {
+    grid-template-columns: 1fr;
   }
   .jinGrid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .reads {
-    flex-direction: column;
-  }
 }
-
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .shell {
     padding: 0 16px 64px;
   }
-  .nav {
-    display: none;
+  .colL,
+  .colC,
+  .colR {
+    padding: 24px;
   }
-  /* 品目別の推移: 品目名の列（固定列）が画面を埋めないよう、折り返して幅を抑える。 */
+  .brief,
+  .jin,
+  .trails,
+  .apiCard,
+  .notesCard {
+    padding: 28px 22px;
+  }
+  .reads {
+    flex-direction: column;
+  }
+  .epTop {
+    flex-wrap: wrap;
+  }
   .trailsTable th,
   .trailsTable td {
-    padding: 5px 5px;
+    padding: 6px 6px;
   }
   .pubPromo {
     display: block;
@@ -562,21 +511,17 @@
     min-width: 8em;
     max-width: 8em;
     white-space: normal;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.35;
   }
 }
 
-/* 日本語表示時の組版（Fraunces のセリフは日本語字形が無いためゴシックに切替）。
-   後段で宣言し、見出しクラスの font-family / font-size に勝たせる。 */
+/* 日本語表示の組版（ゴシック） */
 .jaText {
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
-    "Roboto Condensed", sans-serif;
-  letter-spacing: 0.01em;
-  line-height: 1.5;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  letter-spacing: 0;
 }
-/* hero 見出しは英語だと非常に大きいので、日本語のとき 1〜2 段階小さくして 3 行超を防ぐ。 */
 .heroHeadJa {
-  font-size: clamp(24px, 3.2vw, 38px);
-  line-height: 1.35;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.4;
 }
