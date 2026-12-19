@@ -1,5 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TT Norms Pro（商用フォント）。ファイルは public/fonts/ に置く。無ければ下の代替書体で表示する。 */
+@font-face {
+  font-family: "TT Norms Pro";
+  src: url("/fonts/tt-norms-pro-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TT Norms Pro";
+  src: url("/fonts/tt-norms-pro-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg: #ffffff; /* WIRED 風の白地 */
+  --bg: #f5f5f5; /* ページの地（トップの新デザインと同じ） */
   --paper: #f4f1ea; /* 薄いカード地 */
   --ink: #15130e; /* 近黒テキスト */
   --dim: #56524a; /* 副次テキスト */
@@ -14,6 +34,7 @@
 
 * {
   box-sizing: border-box;
+  font-family: inherit;
 }
 
 html,
@@ -22,7 +43,7 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+  font-family: "TT Norms Pro", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

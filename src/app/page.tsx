@@ -6,6 +6,11 @@ import { getJinLatest } from "@/lib/jin-data";
 import jin from "@/data/jin_public.json";
 import upstream from "@/data/upstream.json";
 import foodBrief from "@/data/food_brief.json";
+import Navbar from "./landing/Navbar";
+import Hero from "./landing/Hero";
+import Info from "./landing/Info";
+import Sources from "./landing/Sources";
+import UseCases from "./landing/UseCases";
 import { basePayTo } from "@/lib/x402-config";
 import { l402Configured } from "@/lib/l402";
 import { l402PriceSats } from "@/lib/jin-prices";
@@ -57,6 +62,17 @@ export default function Home() {
   const dIncl = delta(incl);
 
   return (
+    <div className="flex flex-col bg-[#F5F5F5]">
+      {/* 新デザインの上半分（Tailwind）。その下に既存の欄を続ける。 */}
+      <div className="h-screen flex flex-col overflow-hidden relative">
+        <Navbar />
+        <Hero />
+      </div>
+      <Info asOf={latest.as_of} baseDate={latest.base_date} excl={excl} incl={incl} />
+      <Sources />
+      <UseCases />
+      {/* 既存の欄は普通のブロックの中に置く（flex の子に直接置くと、margin:auto の shell が中身の幅まで広がる） */}
+      <div className="w-full">
     <Wire
       items={upstream.items}
       ticker={upstream.ticker}
@@ -118,5 +134,7 @@ export default function Home() {
         <a href="https://note.com/x402inc">note.com/x402inc</a>
       </footer>
     </Wire>
+      </div>
+    </div>
   );
 }
