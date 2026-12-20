@@ -4,7 +4,7 @@ import Navbar from "./landing/Navbar";
 import { LangProvider } from "./lang";
 import Hero from "./landing/Hero";
 import Info from "./landing/Info";
-import BriefItems, { type BriefCard } from "./landing/BriefItems";
+import type { BriefCard } from "./landing/BriefItems";
 import Sources from "./landing/Sources";
 import UseCases from "./landing/UseCases";
 import { findBrief, itemIdsOf } from "@/lib/weekly-brief";
@@ -54,12 +54,11 @@ export default function Home() {
   return (
     <LangProvider>
       <div className="flex flex-col bg-[#F5F5F5]">
-        <div className="h-screen flex flex-col overflow-hidden relative">
+        <div className="lg:h-screen flex flex-col lg:overflow-hidden relative">
           <Navbar />
-          <Hero />
+          <Hero weekOf={brief.weekOf} items={brief.cards} />
         </div>
         <Info weekOf={brief.weekOf} itemCount={brief.cards.length} figureCount={brief.figureCount} checkedCount={brief.checkedCount} />
-        <BriefItems weekOf={brief.weekOf} items={brief.cards} />
         <Sources />
         <UseCases />
         {/* 既存の欄は普通のブロックの中に置く（flex の子に直接置くと、margin:auto の shell が中身の幅まで広がる） */}
