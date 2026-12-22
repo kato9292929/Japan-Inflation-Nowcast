@@ -7,6 +7,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// NEAR Intents の /settle は配達を待つので長めに取る（src/lib/near-intents.ts）。
+export const maxDuration = 60;
 
 // Poppy-Session は検証せずに受け付ける（Session の情報を使わない）。ログを出すだけで、決済の処理は変えない。
 export const GET = withPoppyLog("/api/jin/series", withPaywall(
@@ -21,6 +23,7 @@ export const GET = withPoppyLog("/api/jin/series", withPaywall(
       "Single-store observation, not official CPI, not a forecast.",
     resourcePath: "/api/jin/series",
     base: true,
+    nearIntents: true,
     l402: {
       priceKey: "L402_PRICE_SATS_SERIES",
       scope: () => ({ path: "/api/jin/series" }),
