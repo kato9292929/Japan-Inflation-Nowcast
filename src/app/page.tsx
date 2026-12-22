@@ -3,10 +3,8 @@ import Wire from "./Wire";
 import Navbar from "./landing/Navbar";
 import { LangProvider } from "./lang";
 import Hero from "./landing/Hero";
-import Info from "./landing/Info";
-import type { BriefCard } from "./landing/BriefItems";
-import Sources from "./landing/Sources";
-import UseCases from "./landing/UseCases";
+import type { BriefCard } from "./landing/Hero";
+import HowItWorks from "./landing/HowItWorks";
 import { findBrief, itemIdsOf } from "@/lib/weekly-brief";
 import { basePayTo } from "@/lib/x402-config";
 import { l402Configured } from "@/lib/l402";
@@ -53,14 +51,12 @@ export default function Home() {
   const brief = briefCards();
   return (
     <LangProvider>
-      <div className="flex flex-col bg-[#F5F5F5]">
-        <div className="lg:h-screen flex flex-col lg:overflow-hidden relative">
+      <div className="flex flex-col bg-[#121214] text-[#ededed]">
+        <div className="relative">
           <Navbar />
           <Hero weekOf={brief.weekOf} items={brief.cards} />
         </div>
-        <Info weekOf={brief.weekOf} itemCount={brief.cards.length} figureCount={brief.figureCount} checkedCount={brief.checkedCount} />
-        <Sources />
-        <UseCases />
+        <HowItWorks figureCount={brief.figureCount} checkedCount={brief.checkedCount} />
         {/* 既存の欄は普通のブロックの中に置く（flex の子に直接置くと、margin:auto の shell が中身の幅まで広がる） */}
         <div className="w-full">
           <Wire payMethods={payMethodsLabel()}>

@@ -16,7 +16,7 @@ export default function Wire({
         {/* API と方法の注記 */}
         <section className={styles.apiSection}>
         <article id="api" className={styles.apiCard}>
-          <span className={styles.tag}>API endpoints</span>
+          <span className={styles.tag}>API</span>
           <ul className={styles.eps}>
             <li className={styles.epRow}>
               <div className={styles.epTop}>
@@ -54,7 +54,7 @@ export default function Wire({
         </article>
 
         <article className={styles.notesCard}>
-          <span className={styles.tag}>Method / notes</span>
+          <span className={styles.tag}>Notes</span>
           <ul className={styles.notes}>
             <li>Each figure carries verification: primary_checked (checked against the primary source) or press_only (as reported in the press).</li>
             <li>Only figures and source links. No article text.</li>

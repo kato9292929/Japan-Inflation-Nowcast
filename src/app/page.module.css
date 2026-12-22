@@ -1,241 +1,34 @@
-/* トップページの下半分（マクロ・観測記事・API・食品の観測・品目の推移・公的統計との比較）。
-   上半分（src/app/landing/、Tailwind）と同じデザイン：#F5F5F5 の地、白と #2B2644 の角丸カード、
-   字間を詰めた見出し（weight 500）、黒のピル。 */
+/* トップページの API 一覧・注記・footer。上の欄（src/app/landing/、Tailwind）と同じ暗い地のデザイン。 */
 
 .shell {
-  /* 上の欄（px-6 + max-w-[88rem]）と左右の端をそろえる */
   max-width: calc(88rem + 48px);
   margin: 0 auto;
-  padding: 0 24px 96px;
+  padding: 0 24px 64px;
 }
 
-/* --- 欄の見出し ------------------------------------------------------------------- */
-.tag,
-.tagGold {
+.tag {
   display: block;
-  margin: 0 0 8px;
-  font-size: 14px;
-  line-height: 1.4;
-  color: rgba(0, 0, 0, 0.6);
-}
-.sectionHead,
-.jinHead,
-.trailsHead {
-  margin: 0 0 24px;
-  font-size: clamp(36px, 4.4vw, 56px);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  color: #000;
-}
-.kicker {
-  display: block;
-  margin: 0 0 8px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: rgba(0, 0, 0, 0.5);
-}
-.kickerC {
-  color: rgba(0, 0, 0, 0.5);
-}
-.colTag {
-  display: inline-block;
   margin: 0 0 20px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #f5f5f5;
-  font-size: 13px;
-  font-weight: 500;
-  color: #000;
-}
-.byline {
-  display: inline-block;
-  margin: 14px 0 0;
   font-size: 12px;
-  letter-spacing: 0.02em;
-  color: rgba(0, 0, 0, 0.45);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6e6e73;
 }
 
-/* --- マクロ ---------------------------------------------------------------------- */
-.macro {
-  padding-top: 96px;
-}
-.ticker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 16px;
-}
-.tick {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 13px;
-}
-.tickLabel {
-  color: rgba(0, 0, 0, 0.5);
-}
-.tickVal {
-  font-weight: 500;
-  color: #000;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
-  gap: 16px;
-  align-items: start;
-}
-.colL,
-.colC,
-.colR {
-  background: #fff;
-  border-radius: 24px;
-  padding: 32px;
-}
-.colC {
-  background: #2b2644;
-  color: #fff;
-}
-.lead {
-  text-align: left;
-}
-.colC .kicker {
-  color: rgba(255, 255, 255, 0.55);
-}
-.heroHead {
-  margin: 0;
-  font-size: clamp(32px, 3.6vw, 48px);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
-  color: #fff;
-}
-.heroDek {
-  margin: 20px 0 0;
-  font-size: 17px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.7);
-  display: -webkit-box;
-  -webkit-line-clamp: 9;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.colC .byline {
-  color: rgba(255, 255, 255, 0.45);
-}
-.railItem,
-.railRItem {
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-.railItem:first-of-type,
-.railRItem:first-of-type {
-  padding-top: 0;
-}
-.railItem:last-child,
-.railRItem:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-.railHead,
-.railRHead {
-  margin: 0;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #000;
-}
-.railHead {
-  font-size: 20px;
-  line-height: 1.2;
-}
-.railRHead {
-  font-size: 18px;
-  line-height: 1.25;
-}
-.railDek {
-  margin: 10px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: rgba(0, 0, 0, 0.6);
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* --- 観測記事（#2B2644 のカード） ---------------------------------------------------- */
-.brief {
-  margin: 16px 0 0;
-  padding: 48px;
-  border-radius: 24px;
-  background: #2b2644;
-  color: #fff;
-}
-.brief .tag,
-.brief .tagGold {
-  color: rgba(255, 255, 255, 0.55);
-}
-.brief .jinHead {
-  color: #fff;
-  font-size: clamp(30px, 3.4vw, 44px);
-  margin-bottom: 16px;
-}
-.briefDek {
-  margin: 0;
-  max-width: 72ch;
-  font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.7);
-}
-.brief .byline {
-  color: rgba(255, 255, 255, 0.45);
-}
-.moverList {
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.mover {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 14px;
-  color: #fff;
-}
-.brief .up {
-  color: #ffb4b4;
-}
-.brief .down {
-  color: #a7e8c8;
-}
-
-/* --- API と方法の注記 ----------------------------------------------------------------- */
 .apiSection {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 16px;
-  margin: 16px 0 0;
+  gap: 12px;
   align-items: start;
 }
 .apiCard,
 .notesCard {
-  background: #fff;
-  border-radius: 24px;
-  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  padding: 32px;
 }
-.apiCard .tag,
-.notesCard .tag {
-  margin-bottom: 20px;
-}
+
 .eps {
   list-style: none;
   margin: 0;
@@ -243,7 +36,7 @@
 }
 .epRow {
   padding: 16px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .epRow:first-child {
   padding-top: 0;
@@ -256,36 +49,37 @@
 }
 .epPath {
   font-size: 14px;
-  color: #000;
+  color: #ededed;
 }
 .epDesc {
   display: block;
   margin-top: 6px;
   font-size: 14px;
-  line-height: 1.55;
-  color: rgba(0, 0, 0, 0.6);
+  line-height: 1.6;
+  color: #a1a1a1;
 }
 .badge {
   flex: none;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: #2b2644;
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ededed;
   font-size: 12px;
   white-space: nowrap;
 }
 .badgeFree {
-  background: #f5f5f5;
-  color: #000;
+  border-color: rgba(110, 231, 168, 0.25);
+  background: rgba(110, 231, 168, 0.08);
+  color: #6ee7a8;
 }
 .epNote {
   margin: 20px 0 0;
   font-size: 14px;
   line-height: 1.7;
-  color: rgba(0, 0, 0, 0.6);
+  color: #a1a1a1;
 }
 .goldLink {
-  color: #000;
+  color: #ededed;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -295,233 +89,42 @@
 }
 .notes li {
   margin: 0 0 12px;
-  font-size: 15px;
-  line-height: 1.7;
-  color: rgba(0, 0, 0, 0.65);
-}
-
-/* --- 食品の観測 ------------------------------------------------------------------ */
-.jin {
-  margin: 16px 0 0;
-  padding: 48px;
-  border-radius: 24px;
-  background: #fff;
-}
-.jinGrid {
-  display: grid;
-  grid-template-columns: 1.2fr 2fr;
-  gap: 32px;
-  align-items: start;
-}
-.jinIntro .jinHead {
-  font-size: clamp(30px, 3.4vw, 44px);
-  margin-bottom: 0;
-}
-.jinMeta {
-  margin: 16px 0 0;
-  font-size: 13px;
-  line-height: 1.7;
-  color: rgba(0, 0, 0, 0.55);
-}
-.reads {
-  display: flex;
-  gap: 16px;
-}
-.read {
-  flex: 1;
-  padding: 28px;
-  border-radius: 16px;
-  background: #f5f5f5;
-}
-.readLabel {
   font-size: 14px;
-  color: rgba(0, 0, 0, 0.6);
-}
-.readVal {
-  margin: 12px 0 8px;
-  font-size: clamp(44px, 5.4vw, 64px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #000;
-}
-.readDelta {
-  font-size: 13px;
-}
-.up {
-  color: #c43d3d;
-}
-.down {
-  color: #1f8a5b;
-}
-.flat {
-  color: rgba(0, 0, 0, 0.45);
-}
-.spark {
-  margin: 32px 0 0;
-}
-.sparkSvg {
-  display: block;
-  width: 100%;
-  height: 80px;
-}
-.sparkAxis {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-  font-size: 12px;
-  color: rgba(0, 0, 0, 0.45);
+  line-height: 1.7;
+  color: #a1a1a1;
 }
 
-/* --- 品目別の推移・公的統計との比較（表は横スクロール） --------------------------------- */
-.trails {
-  margin: 16px 0 0;
-  padding: 48px;
-  border-radius: 24px;
-  background: #fff;
-}
-.trails .trailsHead {
-  font-size: clamp(30px, 3.4vw, 44px);
-  margin: 0 0 12px;
-}
-.trailsScroll {
-  margin: 24px 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.trailsTable {
-  border-collapse: collapse;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.trailsTable th,
-.trailsTable td {
-  padding: 8px 10px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  text-align: right;
-  font-weight: normal;
-}
-.trailsTable thead th {
-  color: rgba(0, 0, 0, 0.5);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-}
-.trailsTable .trailsItem {
-  position: sticky;
-  left: 0;
-  z-index: 1;
-  text-align: left;
-  color: #000;
-  background: #fff;
-  font-family: "Outfit", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-}
-.trailsCat th {
-  padding-top: 18px;
-  text-align: left;
-  color: #2b2644;
-  font-weight: 600;
-  background: #fff;
-}
-.trailsCatLabel {
-  position: sticky;
-  left: 10px;
-}
-.pubSub {
-  margin: 32px 0 4px;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #000;
-}
-.pubPromo {
-  color: rgba(0, 0, 0, 0.45);
-  font-size: 11px;
-}
-.pubQuiet {
-  text-align: left !important;
-  color: rgba(0, 0, 0, 0.45);
-  font-size: 12px;
-}
-.trails .notes li {
-  font-size: 14px;
-}
-
-/* --- footer ---------------------------------------------------------------------- */
 .footer {
   margin: 48px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 14px;
-  color: rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+  color: #6e6e73;
 }
 .footer a {
   text-decoration: none;
 }
 .footer a:hover {
-  color: #000;
+  color: #ededed;
 }
 
-/* --- 狭い画面 --------------------------------------------------------------------- */
 @media (max-width: 1000px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .colC {
-    order: -1;
-  }
   .apiSection {
     grid-template-columns: 1fr;
-  }
-  .jinGrid {
-    grid-template-columns: 1fr;
-    gap: 20px;
   }
 }
 @media (max-width: 640px) {
   .shell {
-    padding: 0 16px 64px;
+    padding: 0 16px 48px;
   }
-  .colL,
-  .colC,
-  .colR {
-    padding: 24px;
-  }
-  .brief,
-  .jin,
-  .trails,
   .apiCard,
   .notesCard {
-    padding: 28px 22px;
-  }
-  .reads {
-    flex-direction: column;
+    padding: 24px 20px;
   }
   .epTop {
     flex-wrap: wrap;
   }
-  .trailsTable th,
-  .trailsTable td {
-    padding: 6px 6px;
-  }
-  .pubPromo {
-    display: block;
-  }
-  .trailsTable .trailsItem {
-    min-width: 8em;
-    max-width: 8em;
-    white-space: normal;
-    font-size: 12px;
-    line-height: 1.35;
-  }
-}
-
-/* 日本語表示の組版（ゴシック） */
-.jaText {
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
-  letter-spacing: 0;
-}
-.heroHeadJa {
-  font-size: clamp(24px, 2.8vw, 34px);
-  line-height: 1.4;
 }
