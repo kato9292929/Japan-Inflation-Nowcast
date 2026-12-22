@@ -27,6 +27,7 @@ import { priceToAtomic, recordSale, settledTx } from "./sales-log";
 import { withDeliveryReceipts } from "@x402jp/delivery-receipt-seller";
 import { receiptSeller } from "./receipts";
 import { hasL402Authorization, l402Challenge, l402Configured, verifyL402, type L402Scope } from "./l402";
+import { nearIntentsConfigured, nearIntentsPayload, nearIntentsUsable, payNearIntents, receivedTx, unquotedEntry, withNearIntentsEntry } from "./near-intents";
 import { l402PriceSats, type L402PriceKey } from "./jin-prices";
 
 export type L402Options = {
@@ -44,6 +45,8 @@ export type PaywallOptions = {
   resourcePath: string;
   /** Base USDC を accepts に並べる（X402_BASE_RECIPIENT があるときだけ実際に出る）。 */
   base?: boolean;
+  /** Arbitrum USDC で払い Solana USDC で受け取る NEAR Intents を accepts に足す（facilitator が受け付けるときだけ出る）。 */
+  nearIntents?: boolean;
   /** 同じ 402 に L402 を足す。 */
   l402?: L402Options;
 };
@@ -194,6 +197,40 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
     return res;
   }
 
+  async function runNearIntents(req: NextRequest, payload: Record<string, unknown>): Promise<NextResponse> {
+    const amount = priceToAtomic(opts.price);
+    const r = await payNearIntents(req, payload, { amount, resource, description: opts.description });
+    if (r.kind === "unpaid") return NextResponse.json({ error: r.error }, { status: r.status, headers: r.headers });
+    await logSale(receivedTx(r.receipt), amount);
+    // ハンドラが失敗しても、払った証拠（レシート）は必ず返す。
+    let res: NextResponse;
+    try {
+      res = toNext(await handler(req, { method: "x402" }));
+    } catch (e) {
+      console.error("[near-intents] 支払い後の応答に失敗", e);
+      res = NextResponse.json({ error: "internal_error" }, { status: 500 });
+    }
+    res.headers.set("PAYMENT-RESPONSE", r.receipt);
+    return res;
+  }
+
+  /** 未払いの 402 に NEAR Intents の項目を足す。 */
+  async function addNearIntents(res: NextResponse): Promise<NextResponse> {
+    const required = res.headers.get("payment-required");
+    if (!opts.nearIntents || res.status !== 402 || !required || !(await nearIntentsUsable())) return res;
+    res.headers.set("PAYMENT-REQUIRED", withNearIntentsEntry(required, unquotedEntry(priceToAtomic(opts.price))));
+    return res;
+  }
+
+  // settle に成功したら売り手ログに1件記録する（記録に失敗しても応答は返す）
+  async function logSale(tx: string, amount: string): Promise<void> {
+    try {
+      await recordSale({ tx_signature: tx, endpoint: resource, amount, time_utc: new Date().toISOString() });
+    } catch (e) {
+      console.error("[sales-log] 記録に失敗", tx, e);
+    }
+  }
+
   async function addL402(req: NextRequest, res: NextResponse): Promise<NextResponse> {
     if (res.status !== 402 || !opts.l402) return res;
     const sats = l402PriceSats(opts.l402.priceKey);
@@ -215,9 +252,13 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
       l402Failure = result.reason;
     }
 
+    // NEAR Intents の quote と入金済みの再送。withX402 は通さず、facilitator の /settle が成功したときだけ本体を返す。
+    // 入金済みの人を断らないよう、402 に載せるかの確認（nearIntentsUsable）は通さない。
+    const near = opts.nearIntents ? nearIntentsPayload(req) : null;
+    if (near && nearIntentsConfigured()) return applyCors(await runNearIntents(req, near));
+
     // 未払い→402(v2ヘッダ)・支払い済→verify/settle、両方 withX402 が担当。
     const res = await runX402(req);
-    // settle に成功したら売り手ログに1件記録する（支払いの処理は変えない。記録に失敗しても応答は返す）
     const tx = settledTx(res.headers.get("payment-response"));
     // @x402/next 2.29 以降は facilitator の初期化失敗などを例外にせず 500 / 502 で返す。
     // 未決済のまま決済層が失敗した応答は、以前と同じ 503 payment_service_unavailable に揃える
@@ -225,19 +266,8 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
     if (!tx && (res.status === 500 || res.status === 502)) {
       return applyCors(NextResponse.json({ error: "payment_service_unavailable" }, { status: 503 }));
     }
-    if (tx) {
-      try {
-        await recordSale({
-          tx_signature: tx,
-          endpoint: resource,
-          amount: priceToAtomic(opts.price),
-          time_utc: new Date().toISOString(),
-        });
-      } catch (e) {
-        console.error("[sales-log] 記録に失敗", tx, e);
-      }
-    }
-    const out = await addL402(req, res);
+    if (tx) await logSale(tx, priceToAtomic(opts.price));
+    const out = await addL402(req, await addNearIntents(res));
     if (l402Failure && out.status === 402) out.headers.set("x-l402-error", l402Failure);
     return applyCors(out);
   };
