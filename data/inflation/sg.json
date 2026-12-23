@@ -2,17 +2,17 @@
   "country": "sg",
   "source": "SingStat",
   "source_url": "https://tablebuilder.singstat.gov.sg/table/TS/M213751",
-  "as_of": "2026-10",
+  "as_of": "2026-11",
   "released_at": null,
-  "fetched_at": "2026-12-22T07:04:22.414953+00:00",
+  "fetched_at": "2026-12-23T06:35:02.708214+00:00",
   "frequency": "monthly",
-  "cpi_yoy": 1.9,
+  "cpi_yoy": 2.3,
   "cpi_index": {
-    "value": 103.229,
+    "value": 103.896,
     "base_year": 2024,
     "base_value": 100
   },
-  "food_yoy": 2.3,
+  "food_yoy": 2.4,
   "units": {
     "cpi_yoy": "percent",
     "cpi_index": "index",
@@ -27,6 +27,6 @@
   "status": "ok",
   "stale": false,
   "stale_reasons": [],
-  "last_attempt_at": "2026-12-22T07:04:20.154109+00:00",
+  "last_attempt_at": "2026-12-23T06:34:59.500225+00:00",
   "last_error": null
 }
