@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import jin from "@/data/jin_public.json";
 
@@ -106,4 +106,61 @@ it("正しい入力で払えば 200・no-store・settle 1 回で、中身があ�
 it("CORS で X-Payment-Refetch-Proof を受け付ける", async () => {
   const res = (await route("series")).OPTIONS();
   expect(res.headers.get("access-control-allow-headers")).toContain("X-Payment-Refetch-Proof");
+});
+
+// NEAR Intents（quote で入金先を作る）と L402（402 でインボイスを作る）は、ハンドラより前に代金を受ける。
+// 形の違う入力は、そのどちらにも届く前に 4xx にする（入金先もインボイスも作らない）。
+describe("NEAR Intents・L402 を有効にしても、不正な入力では入金先もインボイスも作らない", () => {
+  let calls: string[];
+  beforeEach(() => {
+    calls = [];
+    vi.stubEnv("NEAR_INTENTS_FACILITATOR_URL", "https://fac.test/");
+    vi.stubEnv("PHOENIXD_URL", "https://phoenixd.test");
+    vi.stubEnv("PHOENIXD_PASSWORD", "limited-pw");
+    vi.stubEnv("L402_MACAROON_SECRET", "paid-input-secret-paid-input-secret-0123");
+    vi.stubEnv("L402_REPLAY_STORE", "memory");
+    vi.stubEnv("L402_PRICE_SATS_SERIES", "20");
+    vi.stubEnv("L402_PRICE_SATS_MOVERS", "40");
+    vi.stubGlobal("fetch", vi.fn(async (u: string | URL) => {
+      calls.push(String(u));
+      if (String(u) === "https://fac.test/supported") {
+        return Response.json({ kinds: [{ x402Version: 2, scheme: "exact", network: "eip155:42161", extra: { "near-intents": {} } }] });
+      }
+      if (String(u).startsWith("https://phoenixd.test")) {
+        return Response.json({ amountSat: 20, paymentHash: "ab".repeat(32), serialized: "lnbc200n1synthetic" });
+      }
+      return Response.json({ success: false, errorReason: "requirements_unresolved", extra: { depositAddress: "0xdeposit" } });
+    }));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const quote = (p: "series" | "movers") =>
+    Buffer.from(JSON.stringify({
+      x402Version: 2,
+      resource: { url: `https://jin.x402jp.com/api/jin/${p}` },
+      accepted: { scheme: "exact", network: "eip155:42161", payTo: "x402:unresolved", extra: { assetDeliveryMethod: "near-intents", paymentFlow: "upfront" } },
+      payload: { type: "quote", refundTo: "0x2527D02599Ba641c19Fea793Cd0f9A6e8457c317" },
+    })).toString("base64");
+
+  it("正しい入力なら、402 に NEAR Intents の項目と L402 のインボイスが載る（前提の確認）", async () => {
+    const res = await (await route("series")).GET(new NextRequest("https://jin.x402jp.com/api/jin/series"));
+    expect(res.status).toBe(402);
+    expect(res.headers.get("www-authenticate")).toMatch(/^L402 macaroon="[^"]+", invoice="lnbc/);
+    const pr = JSON.parse(Buffer.from(res.headers.get("PAYMENT-REQUIRED")!, "base64").toString());
+    expect(pr.accepts.map((a: { network: string }) => a.network)).toContain("eip155:42161");
+    expect(calls.some((u) => u.startsWith("https://phoenixd.test"))).toBe(true);
+  });
+
+  it.each(BAD)("%s%s：未払いでも NEAR Intents の quote でも %i で、facilitator にも phoenixd にも問い合わせない", async (p, q, status) => {
+    const mod = await route(p);
+    const url = `https://jin.x402jp.com/api/jin/${p}${q}`;
+    for (const headers of [{}, { "PAYMENT-SIGNATURE": quote(p) }]) {
+      const res = await mod.GET(new NextRequest(url, { headers }));
+      expect(res.status).toBe(status);
+      expect(res.headers.get("www-authenticate")).toBeNull();
+      expect(res.headers.get("PAYMENT-REQUIRED")).toBeNull();
+      expect(res.headers.get("PAYMENT-RESPONSE")).toBeNull();
+    }
+    expect(calls).toEqual([]);
+  });
 });

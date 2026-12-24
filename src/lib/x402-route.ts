@@ -261,7 +261,7 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
     // NEAR Intents の quote と入金済みの再送。withX402 は通さず、facilitator の /settle が成功したときだけ本体を返す。
     // 入金済みの人を断らないよう、402 に載せるかの確認（nearIntentsUsable）は通さない。
     const near = opts.nearIntents ? nearIntentsPayload(req) : null;
-    if (near && nearIntentsConfigured()) return applyCors(await runNearIntents(req, near));
+    if (near && nearIntentsConfigured()) return noStoreIfPaid(applyCors(await runNearIntents(req, near)));
 
     // 未払い→402(v2ヘッダ)・支払い済→verify/settle、両方 withX402 が担当。
     const res = await runX402(req);
