@@ -31,8 +31,11 @@ export type NearIntentsEntry = {
   extra: Obj;
 };
 
+/** 自社の facilitator。NEAR_INTENTS_FACILITATOR_URL で差し替えられ、空文字を入れると NEAR Intents を止める。 */
+const DEFAULT_FACILITATOR_URL = "https://x402-facilitator-seven.vercel.app";
+
 function facilitatorUrl(): string | null {
-  const v = process.env.NEAR_INTENTS_FACILITATOR_URL?.trim().replace(/\/$/, "");
+  const v = (process.env.NEAR_INTENTS_FACILITATOR_URL ?? DEFAULT_FACILITATOR_URL).trim().replace(/\/$/, "");
   return v || null;
 }
 
