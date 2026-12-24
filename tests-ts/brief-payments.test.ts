@@ -46,6 +46,7 @@ beforeEach(() => {
   vi.unstubAllEnvs();
   delete process.env.X402_RECIPIENT;
   vi.stubEnv("PUBLIC_BASE_URL", "https://jin.x402jp.com");
+  vi.stubEnv("NEAR_INTENTS_FACILITATOR_URL", ""); // NEAR Intents は near-intents.test.ts で確かめる
   state.baseSupported = true;
   facilitator.getSupported.mockImplementation(async () => ({
     kinds: [

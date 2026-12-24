@@ -93,6 +93,16 @@ it("facilitator が受け付けるときだけ、Solana の項目の後ろに入
   }
 });
 
+it("URL の設定がなければ自社の facilitator を使う", async () => {
+  vi.stubEnv("NEAR_INTENTS_FACILITATOR_URL", undefined);
+  vi.resetModules();
+  const urls: string[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (u: string | URL) => (urls.push(String(u)), Response.json({ error: "not set up" }, { status: 503 }))));
+  const { nearIntentsUsable } = await import("@/lib/near-intents");
+  expect(await nearIntentsUsable()).toBe(false);
+  expect(urls).toEqual(["https://x402-facilitator-seven.vercel.app/supported"]);
+});
+
 it("quote には入金先と金額を入れた 2 回目の 402 を返し、中身もレシートも返さない", async () => {
   const entry = await entryOf();
   const res = await get(pay(entry, quote));
