@@ -125,3 +125,54 @@ describe("MCP サーバ", () => {
     expect(res.headers.get("access-control-allow-headers")).toContain("Mcp-Session-Id");
   });
 });
+
+describe("MCP の未払いの要求の制限", () => {
+  const post = (body: string, headers: Record<string, string> = {}) =>
+    POST(new Request("https://jin.test/mcp", { method: "POST", headers: { ...HEADERS, ...headers }, body }));
+
+  it("JSON の配列（一括）は transport に渡さず 400", async () => {
+    const one = { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} };
+    const res = await post(JSON.stringify([one, { ...one, id: 2 }]));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({
+      jsonrpc: "2.0",
+      error: { code: -32600, message: "Batch requests are not supported." },
+      id: null,
+    });
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+  });
+
+  it("64KB を超える本文は 413（content-length が無くても）", async () => {
+    const big = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { pad: "x".repeat(70_000) } });
+    expect((await post(big)).status).toBe(413);
+    const stream = new ReadableStream({
+      start(c) {
+        c.enqueue(new TextEncoder().encode(big));
+        c.close();
+      },
+    });
+    const res = await POST(
+      new Request("https://jin.test/mcp", { method: "POST", headers: HEADERS, body: stream, duplex: "half" } as RequestInit),
+    );
+    expect(res.status).toBe(413);
+  });
+
+  it("IP ごとに窓あたりの上限を超えると 429、別の IP は通る", async () => {
+    const { resetMemoryRateLimit } = await import("@/lib/rate-limit");
+    process.env.RATE_LIMIT_STORE = "memory";
+    process.env.MCP_RATE_LIMIT = "3";
+    resetMemoryRateLimit();
+    try {
+      const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
+      for (let i = 0; i < 3; i++) expect((await post(body, { "x-real-ip": "203.0.113.7" })).status).toBe(200);
+      const limited = await post(body, { "x-real-ip": "203.0.113.7" });
+      expect(limited.status).toBe(429);
+      expect(Number(limited.headers.get("retry-after"))).toBeGreaterThan(0);
+      expect((await post(body, { "x-real-ip": "203.0.113.8" })).status).toBe(200);
+    } finally {
+      delete process.env.RATE_LIMIT_STORE;
+      delete process.env.MCP_RATE_LIMIT;
+      resetMemoryRateLimit();
+    }
+  });
+});

@@ -26,6 +26,7 @@ import {
 import { priceToAtomic, recordSale, settledTx } from "./sales-log";
 import { withDeliveryReceipts } from "@x402jp/delivery-receipt-seller";
 import { receiptSeller } from "./receipts";
+import { alreadyDelivered, claimDelivery } from "./delivery-once";
 import { hasL402Authorization, l402Challenge, l402Configured, verifyL402, type L402Scope } from "./l402";
 import { nearIntentsConfigured, nearIntentsPayload, nearIntentsUsable, payNearIntents, receivedTx, unquotedEntry, withNearIntentsEntry } from "./near-intents";
 import { l402PriceSats, type L402PriceKey } from "./jin-prices";
@@ -74,7 +75,7 @@ export function corsHeaders(): Record<string, string> {
     "access-control-allow-origin": "*",
     "access-control-allow-methods": "GET, OPTIONS",
     "access-control-allow-headers":
-      "Content-Type, Authorization, X-PAYMENT, PAYMENT-SIGNATURE, X-Payment-Refetch, Poppy-Session, Poppy-Version, Poppy-Extensions",
+      "Content-Type, Authorization, X-PAYMENT, PAYMENT-SIGNATURE, X-Payment-Refetch, X-Payment-Refetch-Proof, Poppy-Session, Poppy-Version, Poppy-Extensions",
     "access-control-expose-headers":
       "PAYMENT-REQUIRED, PAYMENT-RESPONSE, X-PAYMENT-RESPONSE, X-Delivery-Receipt, WWW-Authenticate",
   };
@@ -86,6 +87,12 @@ export function corsPreflight(): NextResponse {
 
 function applyCors(res: NextResponse): NextResponse {
   for (const [k, v] of Object.entries(corsHeaders())) res.headers.set(k, v);
+  return res;
+}
+
+/** 有料の 200 は CDN・中間のキャッシュに載せない（払っていない人に同じ本文が配られないように）。 */
+function noStoreIfPaid(res: NextResponse): NextResponse {
+  if (res.status === 200 || res.status === 409) res.headers.set("cache-control", "no-store");
   return res;
 }
 
@@ -126,6 +133,16 @@ function makeRunner(
     undefined, // paywall
     true, // syncFacilitatorOnStart（false だと facilitator 未init → 500/空）
   );
+  // 決済が成立した 200 は、取引署名を先に登録した 1 本だけが本文を返す。記録（レシート）と売り手ログもその 1 本だけ。
+  const once = (network: string): Runner => async (req) => {
+    const res = await wrapped(asNext(req));
+    const settled = res.headers.get("payment-response");
+    const tx = settledTx(settled);
+    if (res.status !== 200 || !tx || (await claimDelivery(network, tx))) return res;
+    const refused = alreadyDelivered(req, tx, resource);
+    refused.headers.set("PAYMENT-RESPONSE", settled!);
+    return refused;
+  };
   // Delivery Receipt: settle 成功の 200 は本文を記録してからレシートを付けて返す。
   // X-Payment-Refetch 付きの再取得は withX402 を通さない（verify/settle を走らせない）。
   // レシートは支払ったネットワークの条件で作るので、Solana 用と Base 用を分けて持つ。
@@ -133,7 +150,7 @@ function makeRunner(
   const amount = priceToAtomic(opts.price);
   const make = (requirement: { network: string; payTo: string; asset: string; amount: string }): Runner =>
     withDeliveryReceipts(receiptSeller(), {
-      paywalled: (req) => wrapped(asNext(req)),
+      paywalled: once(requirement.network),
       handler: async (req) => handler(asNext(req), { method: "x402" }),
       resource,
       requirement,
@@ -248,14 +265,14 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
     if (opts.l402 && hasL402Authorization(req) && l402PriceSats(opts.l402.priceKey) && l402Configured()) {
       const scope = opts.l402.scope(req);
       const result = await verifyL402(req, scope.path, new URL(req.url).searchParams.get("week"));
-      if (result.ok) return applyCors(toNext(await handler(req, { method: "l402", week: result.week })));
+      if (result.ok) return noStoreIfPaid(applyCors(toNext(await handler(req, { method: "l402", week: result.week }))));
       l402Failure = result.reason;
     }
 
     // NEAR Intents の quote と入金済みの再送。withX402 は通さず、facilitator の /settle が成功したときだけ本体を返す。
     // 入金済みの人を断らないよう、402 に載せるかの確認（nearIntentsUsable）は通さない。
     const near = opts.nearIntents ? nearIntentsPayload(req) : null;
-    if (near && nearIntentsConfigured()) return applyCors(await runNearIntents(req, near));
+    if (near && nearIntentsConfigured()) return noStoreIfPaid(applyCors(await runNearIntents(req, near)));
 
     // 未払い→402(v2ヘッダ)・支払い済→verify/settle、両方 withX402 が担当。
     const res = await runX402(req);
@@ -266,10 +283,10 @@ export function withPaywall(handler: Handler, opts: PaywallOptions) {
     if (!tx && (res.status === 500 || res.status === 502)) {
       return applyCors(NextResponse.json({ error: "payment_service_unavailable" }, { status: 503 }));
     }
-    if (tx) await logSale(tx, priceToAtomic(opts.price));
+    if (tx && res.status !== 409) await logSale(tx, priceToAtomic(opts.price));
     const out = await addL402(req, await addNearIntents(res));
     if (l402Failure && out.status === 402) out.headers.set("x-l402-error", l402Failure);
-    return applyCors(out);
+    return noStoreIfPaid(applyCors(out));
   };
 }
 
