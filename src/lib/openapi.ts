@@ -61,6 +61,12 @@ const BAD_DATE = {
     "Returned before any 402; a request carrying a payment is not settled.",
 };
 
+const ALREADY_USED = {
+  description:
+    'This payment was already used for one response → {"error":"payment_already_used","refetch":{…}}. ' +
+    "Do not pay again: the paying wallet can fetch the body for 7 days with X-Payment-Refetch and X-Payment-Refetch-Proof.",
+};
+
 const PAYMENT_REQUIRED = {
   description:
     "Payment required (x402). The PAYMENT-REQUIRED header holds the payment requirements as base64-encoded JSON.",
@@ -181,6 +187,7 @@ export function openApiDocument(origin: string) {
               },
             },
             "402": PAYMENT_REQUIRED,
+            "409": ALREADY_USED,
             "404": NOT_FOUND,
             "503": SERVICE_UNAVAILABLE,
           },
@@ -220,6 +227,7 @@ export function openApiDocument(origin: string) {
               content: { "application/json": { schema: { type: "object" } } },
             },
             "402": PAYMENT_REQUIRED,
+            "409": ALREADY_USED,
             "404": NOT_FOUND,
             "503": SERVICE_UNAVAILABLE,
           },
@@ -255,6 +263,7 @@ export function openApiDocument(origin: string) {
             },
             "400": BAD_DATE,
             "402": PAYMENT_REQUIRED,
+            "409": ALREADY_USED,
             "404": {
               description:
                 'No rows in the range → {"error":"no_data_in_range","available_from":…,"available_to":…}. ' +
@@ -281,6 +290,7 @@ export function openApiDocument(origin: string) {
             },
             "400": BAD_DATE,
             "402": PAYMENT_REQUIRED,
+            "409": ALREADY_USED,
             "404": {
               description:
                 'No moves for the date → {"error":"no_movers_for_date","available_dates":[…]}. ' +
